@@ -87,6 +87,7 @@
   --fs-statement: clamp(28px, 2.7vw, 44px);   /* short statements (problem section) */
   --fs-faq: clamp(22px, 1.9vw, 28px);         /* FAQ questions */
   --fs-prose: clamp(17px, 1.2vw, 19px);       /* long form text (legal, case study body) */
+  --fs-figure: clamp(36px, 3.2vw, 56px);      /* figures inside cards and step rows, next to a title */
 
   /* Spacing scale: the only spacing values. Named by their size in px. */
   --sp-4: 4px;
@@ -740,6 +741,7 @@ a.btn:focus-visible { border-radius: var(--radius-pill); }
   background: var(--white);
 }
 .page-hero--light .page-hero__sub { color: var(--grey-body); }
+.page-hero--light .page-hero__sub.t-title { color: var(--ink); }
 
 /* ---- Stat row --------------------------------------------------------------
    Numbers split by hairlines, no boxes. 3 items by default; add .stats--2 or .stats--4.
@@ -1016,6 +1018,7 @@ details[open] > .faq-question::after {
 .cta-band .t-body { max-width: 28em; margin-top: 32px; color: rgba(255, 255, 255, 0.85); }
 .final .btn,
 .cta-band .btn { margin-top: 40px; }
+.cta-band .glass-pill + h2 { margin-top: var(--sp-28); }
 
 /* ---- Prose -----------------------------------------------------------------
    Long form text for legal pages and case study bodies. Inter, grey text, black headings,
@@ -1183,6 +1186,112 @@ details[open] > .faq-question::after {
 .facts dd.facts__tags { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-8); font-weight: 400; }
 .facts--dark { border-top-color: var(--on-dark-line); }
 .facts--dark dt { color: var(--on-dark-muted); }
+
+/* ---- Case study parts ------------------------------------------------------
+   Used by the case study list and the case study pages.
+   .page-hero--split: light hero with copy left and a .media-panel right (stacks under 961 px).
+   .media-panel: rounded client image, ratio set by --square or the default 4:3.
+   .text-split: headline left, prose right; rows are separated by a hairline.
+   .step-rows: numbered steps (number and title left, text right), hairlines between; --dark on dark.
+   .line-list: hairline list with a bold lead-in; --num for numbered, --dark on dark.
+   .stats--words: stat row whose figures are words or short phrases (wraps, headline size).
+   .img-card--photo: image card on a real photo, with a stronger scrim under the text. .img-card__top holds several chips; .img-card__numbers--row puts the figures side by side.
+   .chart: a figure with an SVG line and a row of axis labels, on an image section.
+   .section--flush-top: a section that follows a light page hero (the hero already gives the space). */
+.page-hero--split .page-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--sp-56) clamp(24px, 3vw, 48px);
+}
+.page-hero--split .page-hero__copy { grid-column: 1 / span 6; min-width: 0; }
+.page-hero--split .page-hero__visual { grid-column: 8 / span 5; min-width: 0; }
+.page-hero__logo { width: auto; height: 24px; }
+.page-hero__sub + .page-hero__sub { margin-top: var(--sp-20); }
+.page-hero__copy > .facts { justify-self: stretch; margin-top: var(--sp-48); }
+
+.media-panel {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  background: var(--fallback-panel);
+}
+.media-panel--square { aspect-ratio: 1; }
+.media-panel img { width: 100%; height: 100%; object-fit: cover; }
+
+.section--flush-top { padding-top: 0; }
+
+.text-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--sp-32) clamp(24px, 3vw, 48px);
+}
+.text-split + .text-split {
+  margin-top: var(--space-block);
+  padding-top: var(--space-block);
+  border-top: 1px solid var(--hairline);
+}
+.text-split__head { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + var(--sp-40)); }
+.text-split__body { grid-column: 7 / span 6; min-width: 0; }
+
+.step-rows { display: grid; margin-top: var(--space-block); border-top: 1px solid var(--hairline); }
+.step-rows__item {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--sp-24) clamp(24px, 3vw, 48px);
+  padding-block: var(--sp-56);
+  border-bottom: 1px solid var(--hairline);
+}
+.step-rows__head { grid-column: 1 / span 5; display: grid; gap: var(--sp-20); align-content: start; }
+.step-rows__num {
+  font-size: var(--fs-figure);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.step-rows__body { grid-column: 7 / span 6; display: grid; gap: var(--sp-20); align-content: start; min-width: 0; }
+.step-rows__body em { font-style: normal; font-weight: 600; color: var(--ink); }
+.step-rows__body > .glass-pill { justify-self: start; font-size: var(--fs-label); }
+.step-rows__item:last-child { padding-bottom: 0; border-bottom: 0; }
+.step-rows--dark { border-top-color: var(--on-dark-line); }
+.step-rows--dark .step-rows__item { border-bottom-color: var(--on-dark-line); }
+.step-rows--dark .step-rows__body em { color: var(--white); }
+
+.line-list { display: grid; border-top: 1px solid var(--hairline); }
+.line-list > li {
+  padding-block: var(--sp-16);
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--grey-body);
+}
+.line-list strong { font-weight: 600; color: var(--ink); }
+.line-list--num > li { display: grid; grid-template-columns: var(--sp-32) minmax(0, 1fr); }
+.line-list__num { font-variant-numeric: tabular-nums; color: var(--grey-label); }
+.line-list--dark,
+.line-list--dark > li { border-color: var(--on-dark-line); }
+.line-list--dark > li { color: var(--on-dark-body); }
+.line-list--dark strong { color: var(--white); }
+.line-list--dark .line-list__num { color: var(--on-dark-muted); }
+
+.stats--words .stat__label { max-width: 30ch; }
+.stats--words .number,
+.stats--words .t-number { font-size: var(--fs-headline); line-height: 1; white-space: normal; text-wrap: balance; font-variant-numeric: normal; }
+
+.chart { display: grid; gap: var(--sp-16); margin-top: var(--space-block); }
+.chart svg { width: 100%; height: auto; }
+.chart__axis { display: grid; grid-template-columns: repeat(3, 1fr); padding-inline: 2.5%; font-size: var(--fs-label); font-weight: 500; color: var(--on-dark-body); }
+.chart__axis span:nth-child(2) { text-align: center; }
+.chart__axis span:nth-child(3) { text-align: right; }
+.stats + .stack { margin-top: var(--sp-40); }
+
+.img-card--photo::after { background: linear-gradient(0deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.72) 38%, rgba(10, 10, 10, 0.08) 66%, rgba(10, 10, 10, 0.16) 100%); }
+.img-card__top { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+.img-card__numbers--row { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-24) var(--sp-32); }
+.img-card__numbers .number { font-size: var(--fs-figure); font-variant-numeric: normal; }
 
 /* ---- Floating UI cards -----------------------------------------------------
    White cards with ad metrics, slightly rotated (max 3deg, set with --r), positioned
@@ -2000,6 +2109,19 @@ html.is-modal { overflow: hidden; }
 
   .site-footer__top { grid-template-columns: 1fr 1fr; }
   .site-footer__brand { grid-column: 1 / -1; }
+
+  /* Case study parts */
+  .page-hero--split .page-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .page-hero--split .page-hero__copy,
+  .page-hero--split .page-hero__visual { grid-column: 1; }
+  .text-split,
+  .step-rows__item { grid-template-columns: minmax(0, 1fr); }
+  .text-split__head,
+  .text-split__body,
+  .step-rows__head,
+  .step-rows__body { grid-column: 1; }
+  .text-split__head { position: static; }
+  .step-rows__item { padding-block: var(--sp-40); }
 }
 
 /* Phones */

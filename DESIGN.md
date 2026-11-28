@@ -29,7 +29,7 @@ Copy-paste sources for the shared markup are in `_design/partials/` (`head.html`
   `--status` (green dot only), `--ring-coral --ring-cobalt --ring-lilac` (process ring only),
   `--fallback-*` (shown only while an image loads).
 - Type: `--font --fs-display --fs-headline --fs-number --fs-title --fs-body --fs-label --fs-caption`,
-  plus `--fs-quote --fs-stat --fs-statement --fs-faq --fs-prose`.
+  plus `--fs-quote --fs-stat --fs-statement --fs-faq --fs-prose --fs-figure` (figures inside cards and step rows).
 - Spacing: `--sp-4 --sp-8 --sp-12 --sp-16 --sp-20 --sp-24 --sp-28 --sp-32 --sp-40 --sp-48 --sp-56 --sp-64 --sp-80 --sp-96`;
   fluid `--space-section --space-block --space-item --space-head`.
 - Layout: `--gutter` (48 desktop, 24 mobile), `--max` (1824), `--measure` (68ch), `--header-h` (80, 68 under 961 px).
@@ -73,6 +73,12 @@ Long text (legal, case study bodies) uses `.prose`, not these classes.
 - Prose: `prose` (h2, h3, p, ul, ol, `callout`; every table goes in `<div class="table-wrap" role="region" aria-label="..." tabindex="0">`, which scrolls sideways, shows a shadow hint and works with the keyboard; tables are never clipped), with `doc-layout` and `toc` for long documents.
 - Form card: `form-card` (`--dark`) around a third party form iframe.
 - Facts: `facts` (dl of label and value pairs, `facts__tags`, `--dark`) for case study meta (duration, services).
+- Case study parts: `page-hero--split` (+ `page-hero__grid`, `__visual`, `__logo`; light hero with copy left and a `media-panel` right,
+  `media-panel--square`), `text-split` (`__head` headline left, `__body prose` right, rows separated by a hairline), `step-rows`
+  (`__item`, `__head`, `__num`, `__body`; `--dark` on dark or image sections), `line-list` (`--num`, `--dark`, `__num`), `stats--words`
+  (stat row whose figures are words or short phrases), `chart` (+ `chart__axis`; SVG line on a dark section), `img-card--photo`
+  (real photo behind a card), `img-card__top` (several chips), `img-card__numbers--row` (figures side by side), `section--flush-top`
+  (a section directly after a light page hero, which already gives the space), a `glass-pill` status line as first child of `cta-band__inner`.
 - Navigation aids: `back-link`, `crumbs` (`--light` variants on images and dark).
 - Floating UI: `ui-card` (`--r` rotation, `float`), `ui-caption` (`ui-caption--ink` on light), `ad-chrome`.
 - Utilities: `sr-only`, `on-dark`, `text-center`, `measure`, `mt-block`, `mt-item`, `stack`, `data-reveal`.
@@ -81,9 +87,11 @@ Long text (legal, case study bodies) uses `.prose`, not these classes.
 
 - Home page: image hero, logo strip, proof numbers, problem (dark), services (splits), Creator Army (image),
   case study cards, process, founder (dark), FAQ, CTA band, footer. Sections alternate image, white, dark, white, image.
-- Case study: `site-header--solid`, `page-hero--light` or `--image` with `back-link`, a `stats` row with the key
-  results (each with its period), `prose` body in a `doc-layout`, a `quote-card`, then `cta-band`.
-- List page (case studies, policies): `page-hero--light`, then `card-grid--feature` / `--3` of `img-card`s
+- Case study: `site-header--solid`, `page-hero--light page-hero--split` (back link, headline, lead, `facts`, client image in a
+  `media-panel`), `text-split` rows for brand and overview on white, `step-rows--dark` for the process on an image section, optional
+  `chart` on a dark section, `stats` row with the key results (each with its period) and notes, then `cta-band`. A `quote-card` only
+  when a real, approved quote exists. (A `prose` body in a `doc-layout` is for long documents.)
+- List page (case studies, policies): `page-hero--light`, then `section--flush-top` with `card-grid--feature` / `--3` of `img-card`s
   (or a plain link list in `prose` for policies), then `cta-band`.
 - Landing page (/scale/, /creator-army/): `page-hero--image` with the offer and one button to the form, proof as
   `stats`, `split` rows for what is included, `faq-list`, `form-card` with the Tally iframe, `cta-band`.

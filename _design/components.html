@@ -110,6 +110,7 @@
         <li><a href="#forms">Form card</a></li>
         <li><a href="#crumbs">Back link and breadcrumb</a></li>
         <li><a href="#facts">Facts</a></li>
+        <li><a href="#case">Case study parts</a></li>
         <li><a href="#ui">Floating UI cards</a></li>
         <li><a href="#footer">Footer</a></li>
       </ul>
@@ -557,7 +558,7 @@
     <div class="wrap">
       <div class="spec__head" id="cta">
         <h2 class="t-title">CTA band</h2>
-        <p class="t-caption">cta-band: full bleed image, display headline low and left, one line, one white button. Keep id="call-to-action" so links can point to it.</p>
+        <p class="t-caption">cta-band: full bleed image, display headline low and left, one line, one white button. An optional glass-pill status line goes first (case study pages). Keep id="call-to-action" so links can point to it.</p>
       </div>
     </div>
   </div>
@@ -708,6 +709,88 @@
         <div><dt>Duration</dt><dd>15 months, ongoing</dd></div>
         <div><dt>Services</dt><dd class="facts__tags"><span class="tag tag--outline">Meta Ads</span><span class="tag tag--outline">TikTok Ads</span><span class="tag tag--outline">Creative Strategy</span></dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- CASE STUDY PARTS =================================================== -->
+  <section class="spec" id="case" aria-labelledby="case-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="case-title">Case study parts</h2>
+        <p class="t-caption">Used by the case study list and the case study pages. page-hero--split (copy left, media-panel right, stacks under 961 px), text-split (headline left, prose right, hairline between rows), step-rows (number and title left, text right, --dark on dark or image), line-list (--num, --dark), stats--words (figures that are words), chart (SVG line with an axis row on a dark section), img-card--photo with img-card__top chips and img-card__numbers--row, section--flush-top (a section right after a light page hero). Token --fs-figure sizes figures in cards and step rows.</p>
+      </div>
+      <div class="spec__stack" style="gap: var(--sp-64)">
+        <div class="page-hero--split" style="padding: 0">
+          <div class="page-hero__grid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-32); align-items: center">
+            <div class="page-hero__copy" style="grid-column: 1 / span 7">
+              <a class="back-link page-hero__back" href="/case-studies.html">All case studies</a>
+              <h3 class="page-hero__title t-headline">Sendmonee</h3>
+              <p class="page-hero__sub t-title">From $0 to a 7-figure valuation, driving new user growth for a P2P remittance platform.</p>
+              <dl class="facts">
+                <div><dt>Duration</dt><dd>November 2025 to present, ongoing</dd></div>
+                <div><dt>Services</dt><dd class="facts__tags"><span class="tag tag--outline">Paid Ads</span><span class="tag tag--outline">Global Growth Strategy</span></dd></div>
+              </dl>
+            </div>
+            <figure class="media-panel" style="grid-column: 8 / span 5">
+              <img src="/images/site/sendmonee-640.webp" alt="Sendmonee app showing a processed withdrawal receipt" width="640" height="480" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+
+        <div class="text-split">
+          <div class="text-split__head"><h3 class="t-headline">Overview</h3></div>
+          <div class="text-split__body prose">
+            <p>We came on as Sendmonee's fractional CMO in November 2025, when the company was pre-launch. There was no existing acquisition infrastructure: we built the paid strategy from scratch, alongside the broader growth function, as the product went to market.</p>
+          </div>
+        </div>
+
+        <div class="demo-img" style="padding: var(--sp-48) var(--sp-32)">
+          <img class="demo-img__bg" src="/images/site/bg-vivid-waves-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <div class="step-rows step-rows--dark" style="margin-top: 0">
+            <article class="step-rows__item">
+              <div class="step-rows__head"><span class="step-rows__num">1</span><h3 class="t-title">A four-stage iteration ladder</h3></div>
+              <div class="step-rows__body">
+                <p class="t-body t-body--light">We change one thing at a time and work up through four stages, so we can always tell what caused the result:</p>
+                <p class="glass-pill">C221 UGC Woman Stress Acne DTC</p>
+                <ol class="line-list line-list--num line-list--dark">
+                  <li><span class="line-list__num">1</span><span><strong>Hook variants.</strong> Same body, different opening few seconds.</span></li>
+                  <li><span class="line-list__num">2</span><span><strong>Other formats.</strong> Statics, VSL and AI-assisted versions built off the same angle.</span></li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="stats stats--words" style="margin-top: 0">
+          <div class="stat"><p class="number">$0 → 7-figure*</p><p class="stat__label">Company valuation since we began driving growth</p></div>
+          <div class="stat"><p class="number">Policy change</p><p class="stat__label">Campaigns contributed to real policy shifts around Afghan women's rights</p></div>
+          <div class="stat"><p class="number">Millions*</p><p class="stat__label">Views generated across DROPS' social channels</p></div>
+        </div>
+
+        <div class="demo-dark">
+          <figure class="chart" style="margin-top: 0">
+            <svg viewBox="0 0 800 268" role="img" aria-label="Illustrative line chart">
+              <path fill="none" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" d="M 20,257 C 200,250 400,200 780,28"/>
+              <line x1="20" y1="260" x2="780" y2="260" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="chart__axis" aria-hidden="true"><span>May '25</span><span>Dec '25</span><span>Jul '26</span></p>
+          </figure>
+        </div>
+
+        <div class="card-grid card-grid--2">
+          <article class="img-card img-card--photo">
+            <img class="img-card__bg" src="/images/site/mm-products-480.webp" alt="Men Mansion products" width="480" height="480" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">Ecom</span><span class="glass-pill glass-pill--sm">Meta Ads</span></div>
+            <div class="img-card__body">
+              <div class="img-card__numbers img-card__numbers--row">
+                <div data-decision="mm-yoy"><p class="number">+384%</p><p class="img-card__metric">YoY (Jul '25 → Jul '26)</p></div>
+                <div><p class="number">+17.2%</p><p class="img-card__metric">Avg monthly, 14 mo</p></div>
+              </div>
+              <h3 class="title"><a class="img-card__link" href="/case-studies/men-mansion.html">Men Mansion</a></h3>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
