@@ -45,13 +45,22 @@ No framework, no package manager, no build step.
 
 ## Open content decisions
 
-Elements with a `data-decision` attribute carry copy the owner has not finalised:
-`mm-yoy` (Men Mansion year over year number), `guarantee` (FAQ answer vs the guarantee on /scale/),
-`call-length` (20 or 30 minute call), `brand-count` ("Trusted by 16+ brands"), `sendmonee-valuation`,
-`illustrative` (the "Illustrative example" captions). `data-todo` marks the open placeholder for the founder portrait (higher resolution photo needed).
+Elements with a `data-decision` attribute carry copy that was an open owner decision. The attributes stay in place
+in case the owner revisits a decision.
+
+Decided (applied site wide except `scale/` and `bot/`):
+- `mm-yoy`: Men Mansion revenue year over year is **+546 %**, period **October 2025 to October 2026** (format "+546 %" with a plain space).
+- `call-length`: the call is **30 minutes**.
+- `brand-count`: **"Trusted by 30+ brands"**.
+- `scale/` was deliberately not updated: the owner is reworking it. It still carries the old values until then.
+
+Still open: `guarantee` (FAQ answer vs the guarantee on /scale/), `sendmonee-valuation`, `illustrative` (the "Illustrative example"
+captions), and `data-todo` (the placeholder for the founder portrait, higher resolution photo needed).
+Note: the Men Mansion growth chart (May 2025 to July 2026) and "+17.2 % average monthly growth (over 14 months)" are separate
+metrics with their own period and are not covered by the `mm-yoy` decision.
 When a decision is made, apply it **site wide**: `grep -rn 'data-decision="<name>"'` (and the same wording without
 the attribute, for example in `scale/`, `creator-army/`, case studies) and change every occurrence in one commit.
-Do not decide these yourself.
+Do not decide the open ones yourself.
 
 ## Rules for content
 
