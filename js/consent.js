@@ -1,6 +1,6 @@
 /*
  * Cookie consent (§ 25 TDDDG / GDPR).
- * PostHog and Google Tag Manager are only loaded after the visitor clicks "Accept".
+ * PostHog, Google Tag Manager and Microsoft Clarity are only loaded after the visitor clicks "Accept".
  * The choice is stored in localStorage; any element with
  * [data-consent-settings] reopens the banner so consent can be withdrawn.
  */
@@ -10,15 +10,10 @@
   var POSTHOG_KEY = 'phc_kMrTAFRdN4yGF4y9gftGfP48Y4ALhppD3tS6Xz2KP8qi';
   var POSTHOG_OPTIONS = { api_host: 'https://eu.i.posthog.com', defaults: '2026-01-30' };
   var GTM_ID = 'GTM-NN8VDQTL';
-  // TEMPORARY for testing: load GTM for every visitor, ignoring consent.
-  // Set back to false before going live for real.
-  var GTM_IGNORE_CONSENT = true;
+  var CLARITY_ID = 'z5agkwbohn';
   var banner = null;
   var gtmStarted = false;
-  // TEMPORARY: pages whose <html> has data-hide-consent-banner (/scale, /creator-army) don't open
-  // the banner on load, for a screen-recording test. "Cookie settings" still opens it.
-  // Remove the attribute from those pages to bring the banner back.
-  var hideBannerOnLoad = document.documentElement.hasAttribute('data-hide-consent-banner');
+  var clarityStarted = false;
 
   function getChoice() {
     try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
@@ -46,9 +41,22 @@
   }
   // End Google Tag Manager
 
+  // Microsoft Clarity
+  function startClarity() {
+    if (clarityStarted || window.clarity) return;
+    clarityStarted = true;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  }
+  // End Microsoft Clarity
+
   function startTracking() {
     startAnalytics();
     startTagManager();
+    startClarity();
   }
 
   function clearAnalytics() {
@@ -62,7 +70,8 @@
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
       if (name.indexOf('ph_') !== 0 && name.indexOf('_ga') !== 0 && name.indexOf('_gcl_') !== 0 &&
-          name !== '_gid' && name !== '_fbp' && name !== '_fbc') return;
+          name !== '_gid' && name !== '_fbp' && name !== '_fbc' &&
+          ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'].indexOf(name) === -1) return;
       domains.forEach(function (d) {
         document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
       });
@@ -109,7 +118,7 @@
       startTracking();
     } else {
       clearAnalytics();
-      // PostHog and Google Tag Manager cannot be unloaded once running; reload to stop them.
+      // PostHog, Google Tag Manager and Clarity cannot be unloaded once running; reload to stop them.
       if (previous === 'granted') location.reload();
     }
   }
@@ -124,7 +133,8 @@
     banner.setAttribute('aria-label', 'Cookie settings');
     banner.innerHTML =
       '<div class="consent-title">Analytics and advertising cookies</div>' +
-      '<p>With your consent, we use PostHog analytics (hosted in the EU) to see how visitors use this site, and Google Tag Manager ' +
+      '<p>With your consent, we use PostHog analytics (hosted in the EU) to see how visitors use this site, Microsoft Clarity ' +
+      '(Microsoft) to understand how the site is used through session recordings and heatmaps, and Google Tag Manager ' +
       '(Google Ireland) to load tags that measure and improve our ads. These store cookies on your device. ' +
       'You can change your choice at any time via "Cookie settings" in the footer. ' +
       '<a href="/legal/privacy-policy.html#analytics">Privacy policy</a></p>' +
@@ -148,9 +158,8 @@
 
   function init() {
     var choice = getChoice();
-    if (GTM_IGNORE_CONSENT) startTagManager();
     if (choice === 'granted') startTracking();
-    else if (choice !== 'denied' && !hideBannerOnLoad) showBanner();
+    else if (choice !== 'denied') showBanner();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

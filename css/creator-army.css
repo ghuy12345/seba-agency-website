@@ -1,24 +1,6 @@
 /* /creator-army pilot page. Loaded after /css/scale.css, which supplies the brand kit
    (tokens, buttons, header, cards, lists, FAQ, footer); this file adds the page's own pieces. */
 
-/* Self-hosted like the main site (css/custom.css), latin subset. Inter is the variable font (400–700). */
-@font-face {
-  font-family: 'Anton';
-  src: url('/fonts/anton-latin.woff2') format('woff2');
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400 700;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* No full-width mobile bar here (scale.css reserves room for one); the footer padding does that job. */
 body.ca-page { padding-bottom: 0; }
 
