@@ -619,7 +619,7 @@
             </div>
 
             <h2 id="p-levels">Data levels</h2>
-            <div class="table-wrap">
+            <div class="table-wrap" role="region" aria-label="Data levels" tabindex="0">
               <table>
                 <thead><tr><th>Level</th><th>Description</th><th>Examples</th></tr></thead>
                 <tbody>
@@ -631,6 +631,18 @@
               </table>
             </div>
             <p>When in doubt, the higher level applies.</p>
+            <h3>Handling rules</h3>
+            <div class="table-wrap" role="region" aria-label="Handling rules" tabindex="0">
+              <table>
+                <thead><tr><th>Rule</th><th>Internal</th><th>Confidential</th><th>Restricted</th></tr></thead>
+                <tbody>
+                  <tr><td>Where it may be stored</td><td>Company systems</td><td>Approved systems only (n8n, the Notion creator database)</td><td>Password manager, n8n credential store, Coolify environment settings only</td></tr>
+                  <tr><td>Sharing</td><td>Team and approved contractors</td><td>Only people in the access register with a need to know; clients and partners only for the agreed purpose</td><td>Never in plain text; never in chat, email, Notion or documents</td></tr>
+                  <tr><td>Export and download</td><td>Allowed</td><td>Only when needed; exported files deleted after use</td><td>Not allowed</td></tr>
+                  <tr><td>Personal devices or private accounts</td><td>Avoid</td><td>Not allowed</td><td>Not allowed</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>

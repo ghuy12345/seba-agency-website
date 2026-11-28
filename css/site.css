@@ -407,9 +407,9 @@ a.btn:focus-visible { border-radius: var(--radius-pill); }
   gap: var(--space-item);
 }
 .cases__grid { margin-top: var(--space-block); }
-.card-grid--feature > :where(:nth-child(1)) { grid-column: 1 / span 7; grid-row: 1 / span 2; min-height: 760px; }
-.card-grid--feature > :where(:nth-child(2)) { grid-column: 8 / span 5; grid-row: 1; }
-.card-grid--feature > :where(:nth-child(3)) { grid-column: 8 / span 5; grid-row: 2; }
+.card-grid--feature > :nth-child(1) { grid-column: 1 / span 7; grid-row: 1 / span 2; min-height: 760px; }
+.card-grid--feature > :nth-child(2) { grid-column: 8 / span 5; grid-row: 1; }
+.card-grid--feature > :nth-child(3) { grid-column: 8 / span 5; grid-row: 2; }
 
 /* Document layout for long text: sticky contents list left, prose right */
 .doc-layout {
@@ -1019,7 +1019,9 @@ details[open] > .faq-question::after {
 
 /* ---- Prose -----------------------------------------------------------------
    Long form text for legal pages and case study bodies. Inter, grey text, black headings,
-   hairlines, about 68 characters per line, no colour. Wrap tables in .table-wrap.
+   hairlines, about 68 characters per line, no colour. Wrap every table in
+   <div class="table-wrap" role="region" aria-label="..." tabindex="0">: it scrolls sideways on narrow screens, shows a
+   shadow hint on the side with more content and can be scrolled with the keyboard.
    Optional .callout for a boxed note. Never change the wording of a legal text, only its look. */
 .prose {
   max-width: var(--measure);
@@ -1069,7 +1071,17 @@ details[open] > .faq-question::after {
 .prose code,
 .prose kbd,
 .prose pre { font-family: inherit; font-size: inherit; }
-.prose .table-wrap { overflow-x: auto; }
+.prose .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  /* Scroll hint: soft shadow on the side that has more content */
+  background:
+    linear-gradient(to right, var(--white) 30%, rgba(255, 255, 255, 0)) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--white) 30%, rgba(255, 255, 255, 0)) right center / 40px 100% no-repeat local,
+    linear-gradient(to right, rgba(10, 10, 10, 0.16), rgba(10, 10, 10, 0)) left center / 16px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(10, 10, 10, 0.16), rgba(10, 10, 10, 0)) right center / 16px 100% no-repeat scroll;
+}
 .prose table {
   width: 100%;
   min-width: 520px;
@@ -1936,9 +1948,9 @@ html.is-modal { overflow: hidden; }
   .case--lead,
   .case--fintech,
   .case--ngo,
-  .card-grid--feature > * { grid-column: 1; grid-row: auto; min-height: 420px; }
+  .card-grid--feature > :nth-child(n) { grid-column: 1; grid-row: auto; min-height: 420px; }
   .case--lead,
-  .card-grid--feature > :where(:nth-child(1)) { min-height: 560px; }
+  .card-grid--feature > :nth-child(1) { min-height: 560px; }
 
   .loop { --ring: min(78vw, 360px); }
   .loop__ring,

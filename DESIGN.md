@@ -70,7 +70,7 @@ Long text (legal, case study bodies) uses `.prose`, not these classes.
 - Split: `split` / `split--flip` with `split__text` and `split__visual` (use `visual-panel` for the visual).
 - FAQ: `faq-list` with `details` and `summary.faq-question`.
 - CTA band: `cta-band` (`__bg`, `__inner`), keep `id="call-to-action"`.
-- Prose: `prose` (h2, h3, p, ul, ol, table in `table-wrap`, `callout`), with `doc-layout` and `toc` for long documents.
+- Prose: `prose` (h2, h3, p, ul, ol, `callout`; every table goes in `<div class="table-wrap" role="region" aria-label="..." tabindex="0">`, which scrolls sideways, shows a shadow hint and works with the keyboard; tables are never clipped), with `doc-layout` and `toc` for long documents.
 - Form card: `form-card` (`--dark`) around a third party form iframe.
 - Facts: `facts` (dl of label and value pairs, `facts__tags`, `--dark`) for case study meta (duration, services).
 - Navigation aids: `back-link`, `crumbs` (`--light` variants on images and dark).

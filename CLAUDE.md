@@ -48,7 +48,7 @@ No framework, no package manager, no build step.
 Elements with a `data-decision` attribute carry copy the owner has not finalised:
 `mm-yoy` (Men Mansion year over year number), `guarantee` (FAQ answer vs the guarantee on /scale/),
 `call-length` (20 or 30 minute call), `brand-count` ("Trusted by 16+ brands"), `sendmonee-valuation`,
-`illustrative` (the "Illustrative example" captions). `data-todo` marks open placeholders (video link, portrait).
+`illustrative` (the "Illustrative example" captions). `data-todo` marks the open placeholder for the founder portrait (higher resolution photo needed).
 When a decision is made, apply it **site wide**: `grep -rn 'data-decision="<name>"'` (and the same wording without
 the attribute, for example in `scale/`, `creator-army/`, case studies) and change every occurrence in one commit.
 Do not decide these yourself.
