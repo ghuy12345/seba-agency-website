@@ -22,7 +22,7 @@ No framework, no package manager, no build step.
 - `js/consent.js`: cookie banner and gate for all trackers (see below). Its styles are self-contained on purpose.
 - `js/analytics.js`: click and event tracking hooks (only active after consent).
 - Legacy, still used by pages not yet migrated: `css/custom.css` (Tailwind based pages), `css/scale.css`,
-  `css/creator-army.css`, `js/main.js`, `js/scale.js`, `js/creator-army.js`, `css/vendor/`, `js/vendor/`.
+  `js/main.js`, `js/scale.js`, `js/creator-army.js`, `css/vendor/`, `js/vendor/`.
   Pages: `case-studies.html`, `case-studies/*.html`, `scale/`, `creator-army/`, `bot/`, `legal.html`, `legal/`,
   `policies.html`, `policies/`, `404.html`. When a page is migrated it loads `css/site.css` only.
 - `images/site/`, `images/brand/`, `images/phones/`, `images/logos/clients/`: images of the new design (WebP).

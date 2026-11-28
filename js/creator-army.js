@@ -72,13 +72,19 @@
   // Sticky button: visible everywhere except while the form section is on screen.
   function setupSticky() {
     if (!sticky || !apply || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (entries) {
-      var hide = entries[0].isIntersecting;
+    // Also hidden while the hero (with its own apply button) is on screen.
+    var hero = document.getElementById('hero');
+    var onScreen = new Map();
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { onScreen.set(entry.target, entry.isIntersecting); });
+      var hide = Array.from(onScreen.values()).some(Boolean);
       sticky.classList.toggle('is-hidden', hide);
       if (hide) sticky.setAttribute('tabindex', '-1');
       else sticky.removeAttribute('tabindex');
       sticky.setAttribute('aria-hidden', hide ? 'true' : 'false');
-    }).observe(apply);
+    });
+    observer.observe(apply);
+    if (hero) observer.observe(hero);
   }
 
   // If the page is open when the deadline passes, close it without a reload.

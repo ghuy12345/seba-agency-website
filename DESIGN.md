@@ -80,7 +80,7 @@ Long text (legal, case study bodies) uses `.prose`, not these classes.
   `sticky-cta` (pill fixed at the bottom, `has-sticky-cta` on the body keeps the footer clear), `site-footer--compact` (logo and legal links in one row).
 - Facts: `facts` (dl of label and value pairs, `facts__tags`, `--dark`) for case study meta (duration, services).
 - Case study parts: `page-hero--split` (+ `page-hero__grid`, `__visual`, `__logo`; light hero with copy left and a `media-panel` right,
-  `media-panel--square`), `text-split` (`__head` headline left, `__body prose` right, rows separated by a hairline), `step-rows`
+  `media-panel--square`), `text-split` (`__head` headline left, `__body prose` right, rows separated by a hairline; `text-split--compact` for short lists: tighter rows, larger body), `step-rows`
   (`__item`, `__head`, `__num`, `__body`; `--dark` on dark or image sections), `line-list` (`--num`, `--dark`, `__num`), `stats--words`
   (stat row whose figures are words or short phrases), `chart` (+ `chart__axis`; SVG line on a dark section), `img-card--photo`
   (real photo behind a card), `img-card__top` (several chips), `img-card__numbers--row` (figures side by side), `section--flush-top`
