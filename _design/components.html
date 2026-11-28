@@ -107,6 +107,7 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#cta">CTA band</a></li>
         <li><a href="#prose">Prose</a></li>
+        <li><a href="#hub">Hub list</a></li>
         <li><a href="#forms">Form card</a></li>
         <li><a href="#crumbs">Back link and breadcrumb</a></li>
         <li><a href="#facts">Facts</a></li>
@@ -650,6 +651,30 @@
     </div>
   </section>
 
+  <!-- HUB LIST =========================================================== -->
+  <section class="spec" id="hub" aria-labelledby="hub-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="hub-title">Hub list</h2>
+        <p class="t-caption">line-list line-list--links: every row is one link with a bold title, an optional grey line and an arrow (the legal and policies hub pages). Also here: prose--compact (short labelled blocks, as in the Impressum), a button inside prose that looks like a link, and the stick-footer body class for short pages such as the 404.</p>
+      </div>
+      <div class="spec__stack">
+        <ul class="line-list line-list--links">
+          <li><a href="#hub"><strong>Information Security Policy</strong><span>Minimum security rules for people, devices, accounts, our n8n server, suppliers and backups.</span></a></li>
+          <li><a href="#hub"><strong>Impressum</strong></a></li>
+        </ul>
+        <div class="prose prose--compact">
+          <section>
+            <h2>Kontakt</h2>
+            <p>E-Mail: <a href="mailto:info@sebaagency.com">info@sebaagency.com</a></p>
+            <p>Telefon: <a href="tel:+4917670574768">+49 176 70574768</a></p>
+          </section>
+          <p>Change your choice at any time: <button type="button" data-consent-settings>Open cookie settings</button>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FORM CARD =========================================================== -->
   <section class="spec" id="forms" aria-labelledby="forms-title">
     <div class="wrap">
@@ -674,6 +699,49 @@
             <div class="demo-frame"><p class="t-caption t-caption--light">Embedded form</p></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANDING PAGE PARTS ================================================== -->
+  <section class="spec" id="landing" aria-labelledby="landing-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="landing-title">Landing page parts</h2>
+        <p class="t-caption">For ad landing pages with an application deadline (/creator-army/). when-open and when-closed are two versions of one line, open-only is hidden when closed and leaves no gap. html.is-closed switches them (here the second box has an is-closed wrapper). sticky-cta is fixed at the bottom of the screen on the page and is shown static here. site-footer--compact is the footer of such a page.</p>
+      </div>
+      <div class="spec__stack">
+        <div class="demo-dark spec__row">
+          <p class="t-label t-label--light"><span class="when-open">Applications close November 14.</span><span class="when-closed">Applications are closed</span></p>
+          <div class="open-only"><span class="btn btn--light">Apply for 1 of 3 spots</span></div>
+        </div>
+        <div class="demo-dark spec__row is-closed">
+          <p class="t-label t-label--light"><span class="when-open">Applications close November 14.</span><span class="when-closed">Applications are closed</span></p>
+          <div class="open-only"><span class="btn btn--light">Apply for 1 of 3 spots</span></div>
+        </div>
+        <div class="spec__row">
+          <a class="btn btn--dark sticky-cta" href="#landing" style="position: static; margin: 0">Apply for 1 of 3 spots</a>
+        </div>
+      <div class="site-footer site-footer--compact" style="border-radius: var(--radius-card)">
+        <div class="wrap">
+          <div class="site-footer__top">
+            <div class="site-footer__brand">
+              <img src="/images/brand/seba-lockup-white.webp" alt="Seba Agency" width="908" height="162" loading="lazy" decoding="async">
+            </div>
+            <nav class="site-footer__col" aria-label="Legal">
+              <ul>
+                <li><a href="/legal/privacy-policy.html">Privacy</a></li>
+                <li><a href="/legal/impressum.html">Impressum</a></li>
+                <li><button class="footer-button" type="button" data-consent-settings>Cookie settings</button></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="site-footer__bottom">
+            <p>© 2026 Seba Agency UG · Munich, Germany</p>
+            <p>Results vary by product, margin and market.</p>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </section>

@@ -71,7 +71,13 @@ Long text (legal, case study bodies) uses `.prose`, not these classes.
 - FAQ: `faq-list` with `details` and `summary.faq-question`.
 - CTA band: `cta-band` (`__bg`, `__inner`), keep `id="call-to-action"`.
 - Prose: `prose` (h2, h3, p, ul, ol, `callout`; every table goes in `<div class="table-wrap" role="region" aria-label="..." tabindex="0">`, which scrolls sideways, shows a shadow hint and works with the keyboard; tables are never clipped), with `doc-layout` and `toc` for long documents.
+  Extras for legal pages: `prose--compact` (many short labelled blocks such as the Impressum: small section headings, tight lines), a `<button>` inside `prose` looks like a link
+  ("Open cookie settings"). Wording is never touched, `<section>` and `lang` wrappers of the text stay.
 - Form card: `form-card` (`--dark`) around a third party form iframe.
+- Hub list: `line-list line-list--links` (hairline rows, each row one `<a>` with a `<strong>` title, an optional `<span>` line and an arrow; legal and policies hubs).
+- Short page (404): `<body class="stick-footer">` with a `page-hero--light` keeps the footer at the bottom of the window.
+- Landing page parts: `when-open` / `when-closed` (two versions of one line, switched by `html.is-closed`), `open-only` (hidden when closed, leaves no gap),
+  `sticky-cta` (pill fixed at the bottom, `has-sticky-cta` on the body keeps the footer clear), `site-footer--compact` (logo and legal links in one row).
 - Facts: `facts` (dl of label and value pairs, `facts__tags`, `--dark`) for case study meta (duration, services).
 - Case study parts: `page-hero--split` (+ `page-hero__grid`, `__visual`, `__logo`; light hero with copy left and a `media-panel` right,
   `media-panel--square`), `text-split` (`__head` headline left, `__body prose` right, rows separated by a hairline), `step-rows`
@@ -95,8 +101,15 @@ Long text (legal, case study bodies) uses `.prose`, not these classes.
   (or a plain link list in `prose` for policies), then `cta-band`.
 - Landing page (/scale/, /creator-army/): `page-hero--image` with the offer and one button to the form, proof as
   `stats`, `split` rows for what is included, `faq-list`, `form-card` with the Tally iframe, `cta-band`.
+  /creator-army/ as built: logo only header (`site-header` with a plain logo, no nav), `page-hero--image`, `stats--2` proof on white, `text-split` on dark,
+  `step-rows` for what is included, `text-split` on an image section (promise), `text-split` rows on white (pricing, fit), `form-card--dark` on a dark
+  section (`open-only`, Tally loads near it), `faq-list` in a `text-split`, `site-footer--compact`. Closed state: `html.is-closed` hides every `open-only`
+  element and swaps `when-open` for `when-closed`.
 - Text or legal page: `site-header--solid`, `page-hero--light`, `doc-layout` with `toc` and `prose`. Restyle only,
   never change the wording of legal text.
+  As built: back link to the hub (`back-link page-hero__back`), `h1`, the page's own intro line as `page-hero__sub`, optional `btn btn--dark` for the PDF,
+  then `section--flush-top` with `doc-layout` (`toc` built from the h2s, shown from 5 headings up) and `prose`. Short documents without `toc` use `prose` alone.
+  Hub pages (legal, policies): `page-hero--light` plus `line-list--links`.
 
 ## Images (`images/site/`, `images/brand/`, `images/phones/`, `images/logos/clients/`)
 
