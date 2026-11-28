@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components | Seba Agency design system</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-var-latin.woff2">
+  <link rel="stylesheet" href="/css/site.css">
+  <!-- Scaffolding for this review page only. Components themselves need no extra CSS. -->
+  <style>
+    .spec { padding-block: var(--space-block); border-top: 1px solid var(--hairline); }
+    .spec__head { display: grid; gap: var(--sp-8); max-width: var(--measure); margin-bottom: var(--sp-40); }
+    .spec__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-16) var(--sp-24); }
+    .spec__stack { display: grid; gap: var(--sp-32); }
+    .demo-dark { padding: var(--sp-32); border-radius: var(--radius-card); background: var(--ink); color: var(--white); }
+    .demo-img { position: relative; isolation: isolate; overflow: hidden; padding: var(--sp-32); border-radius: var(--radius-card); color: var(--white); background: var(--fallback-navy); }
+    .demo-img > .demo-img__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-16); }
+    .swatch { display: grid; gap: var(--sp-8); }
+    .swatch__chip { height: 72px; border: 1px solid var(--hairline); border-radius: var(--radius-ui); }
+    .scale-row { display: flex; align-items: center; gap: var(--sp-16); margin-top: var(--sp-8); }
+    .scale-row span:first-child { width: 72px; flex: none; }
+    .scale-bar { height: 12px; border-radius: 2px; background: var(--ink); }
+    .demo-frame { display: grid; place-items: center; min-height: 160px; border: 1px solid var(--hairline); border-radius: var(--radius-ui); }
+    .form-card--dark .demo-frame { border-color: var(--on-dark-line); }
+    .demo-static { position: relative; }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header: solid variant, white from the start (for pages without an image hero) -->
+<header class="site-header site-header--solid" data-header>
+  <div class="wrap site-header__bar">
+    <a class="site-header__logo" href="/" aria-label="Seba Agency, home">
+      <img class="logo-light" src="/images/brand/seba-lockup-white.webp" alt="Seba Agency" width="908" height="162">
+      <img class="logo-dark" src="/images/brand/seba-lockup-black.webp" alt="" width="908" height="162">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#results">Results</a></li>
+        <li><a href="/#creator-army">Creator Army</a></li>
+        <li><a href="/#process">Process</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--header" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book a call (opens in a new tab)">Book a call</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="menu-toggle__lines" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#results">Results</a></li>
+        <li><a href="/#creator-army">Creator Army</a></li>
+        <li><a href="/#process">Process</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--light" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book a free 20 min call (opens in a new tab)"><span>Book a free <span data-decision="call-length">20 min</span> call</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Page hero, light variant (also the top of this page) -->
+  <section class="page-hero page-hero--light" aria-labelledby="page-title">
+    <div class="blob blob--right" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="page-hero__copy">
+        <nav class="crumbs page-hero__back" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Components</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title t-headline" id="page-title">Components</h1>
+        <p class="page-hero__sub t-body">Everything the Seba Agency site is built from, with real copy. For review only: this page is not published. Rules are in DESIGN.md.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="idx-title">
+    <div class="wrap toc">
+      <p class="toc__heading" id="idx-title">On this page</p>
+      <p class="t-body" style="max-width: 46ch; margin-top: var(--sp-12)">Each block shows the component and names its classes. Spacing between sections, heads and items always comes from the spacing scale, so every page keeps the same rhythm.</p>
+      <ul style="grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin-top: var(--sp-32)">
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#type">Type styles</a></li>
+        <li><a href="#buttons">Buttons and links</a></li>
+        <li><a href="#pills">Pills and tags</a></li>
+        <li><a href="#header">Header</a></li>
+        <li><a href="#sections">Section shells</a></li>
+        <li><a href="#heroes">Page heroes</a></li>
+        <li><a href="#stats">Stat rows</a></li>
+        <li><a href="#cards">Image cards</a></li>
+        <li><a href="#quotes">Quotes</a></li>
+        <li><a href="#split">Split layout</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#cta">CTA band</a></li>
+        <li><a href="#prose">Prose</a></li>
+        <li><a href="#forms">Form card</a></li>
+        <li><a href="#crumbs">Back link and breadcrumb</a></li>
+        <li><a href="#facts">Facts</a></li>
+        <li><a href="#ui">Floating UI cards</a></li>
+        <li><a href="#footer">Footer</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TOKENS ============================================================== -->
+  <section class="spec" id="tokens" aria-labelledby="tokens-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="tokens-title">Tokens</h2>
+        <p class="t-caption">Defined on :root in css/site.css. Colours, spacing scale (--sp-4 to --sp-96), fluid spacing (--space-section, --space-block, --space-item), radii, shadow, motion.</p>
+      </div>
+      <div class="spec__stack">
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background: var(--white)"></div><p class="t-caption">--white #FFFFFF</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--ink)"></div><p class="t-caption">--ink #0A0A0A</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--grey-body)"></div><p class="t-caption">--grey-body #525252</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--grey-label)"></div><p class="t-caption">--grey-label #737373</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--hairline)"></div><p class="t-caption">--hairline #E5E5E5</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--surface)"></div><p class="t-caption">--surface #F5F5F5</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--status)"></div><p class="t-caption">--status #4ADE80 (status dot only)</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--ring-coral)"></div><p class="t-caption">--ring-coral (process ring only)</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--ring-cobalt)"></div><p class="t-caption">--ring-cobalt (process ring only)</p></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--ring-lilac)"></div><p class="t-caption">--ring-lilac (process ring only)</p></div>
+        </div>
+        <div>
+          <p class="t-label">Spacing scale</p>
+          <div class="scale-row"><span class="t-caption">--sp-4</span><span class="scale-bar" style="width: var(--sp-4)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-8</span><span class="scale-bar" style="width: var(--sp-8)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-12</span><span class="scale-bar" style="width: var(--sp-12)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-16</span><span class="scale-bar" style="width: var(--sp-16)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-20</span><span class="scale-bar" style="width: var(--sp-20)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-24</span><span class="scale-bar" style="width: var(--sp-24)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-28</span><span class="scale-bar" style="width: var(--sp-28)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-32</span><span class="scale-bar" style="width: var(--sp-32)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-40</span><span class="scale-bar" style="width: var(--sp-40)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-48</span><span class="scale-bar" style="width: var(--sp-48)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-56</span><span class="scale-bar" style="width: var(--sp-56)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-64</span><span class="scale-bar" style="width: var(--sp-64)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-80</span><span class="scale-bar" style="width: var(--sp-80)"></span></div>
+          <div class="scale-row"><span class="t-caption">--sp-96</span><span class="scale-bar" style="width: var(--sp-96)"></span></div>
+        </div>
+        <div class="spec__row">
+          <div style="width: 120px; height: 72px; border: 1px solid var(--hairline); border-radius: var(--radius-pill)"></div>
+          <div style="width: 120px; height: 72px; border: 1px solid var(--hairline); border-radius: var(--radius-card)"></div>
+          <div style="width: 120px; height: 72px; border: 1px solid var(--hairline); border-radius: var(--radius-ui)"></div>
+          <div style="width: 120px; height: 72px; border-radius: var(--radius-ui); box-shadow: var(--shadow-float)"></div>
+          <p class="t-caption">Radii: pill, card (20), UI (16). Shadow: floating UI cards only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPE ================================================================ -->
+  <section class="spec" id="type" aria-labelledby="type-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="type-title">Type styles</h2>
+        <p class="t-caption">Inter only, sentence case. One class per style: t-display, t-headline, t-number, t-title, t-quote, t-body, t-label, t-caption. A section uses its headline plus at most three others.</p>
+      </div>
+      <div class="spec__stack">
+        <div><p class="t-caption">t-display</p><p class="t-display">Let's work together.</p></div>
+        <div><p class="t-caption">t-headline</p><p class="t-headline">Creative decides whether paid ads work.</p></div>
+        <div><p class="t-caption">t-number</p><p class="t-number" data-decision="mm-yoy">+501 %</p></div>
+        <div><p class="t-caption">t-title</p><p class="t-title">Creative strategy</p></div>
+        <div><p class="t-caption">t-quote</p><p class="t-quote" style="max-width: 20ch">Our biggest issue now is making sure we have enough product to keep up.</p></div>
+        <div><p class="t-caption">t-body</p><p class="t-body" style="max-width: 36em">We run your Meta and TikTok ads, built on research into your customers, and coach you on the whole store every week.</p></div>
+        <div><p class="t-caption">t-label</p><p class="t-label">What we do</p></div>
+        <div><p class="t-caption">t-caption</p><p class="t-caption">Every figure is a percentage over a stated period. We do not publish client revenue.</p></div>
+        <div class="demo-dark spec__stack" style="gap: var(--sp-16)">
+          <p class="t-caption t-caption--light">On dark: t-body--light, t-label--light, t-caption--light</p>
+          <p class="t-label t-label--light">Message from our founder</p>
+          <p class="t-body t-body--light" style="max-width: 36em">We do not work with just any brand, and that is intentional. We put care, depth and focus into every project.</p>
+          <p class="t-caption t-caption--light">Clicking play loads the video from YouTube (Google), which receives your IP address.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUTTONS ============================================================= -->
+  <section class="spec" id="buttons" aria-labelledby="buttons-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="buttons-title">Buttons and links</h2>
+        <p class="t-caption">btn btn--dark (black pill on light), btn btn--light (white pill on images and dark), text-link, text-link--light, btn--icon, icon-btn. All Calendly links carry data-cta="true", open in a new tab and say so in aria-label. Tab to see the focus ring.</p>
+      </div>
+      <div class="spec__stack">
+        <div class="spec__row">
+          <a class="btn btn--dark" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book your free intro call (opens in a new tab)">Book your free intro call</a>
+          <a class="text-link" href="/case-studies.html">All case studies</a>
+          <button class="btn btn--dark btn--icon" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            Play founder message
+          </button>
+          <button class="icon-btn" type="button" aria-label="Next">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="demo-dark spec__row">
+          <a class="btn btn--light" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Apply for the pilot (opens in a new tab)">Apply for the pilot</a>
+          <a class="text-link text-link--light" href="/#results">See the results</a>
+          <button class="btn btn--light btn--icon" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            Play founder message
+          </button>
+          <button class="icon-btn icon-btn--light" type="button" aria-label="Next">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLS =============================================================== -->
+  <section class="spec" id="pills" aria-labelledby="pills-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="pills-title">Pills and tags</h2>
+        <p class="t-caption">glass-pill (status or category on an image), glass-pill--sm (chip on image cards), status-dot, tag and tag--outline (on light).</p>
+      </div>
+      <div class="spec__stack">
+        <div class="demo-img spec__row">
+          <img class="demo-img__bg" src="/images/site/bg-vivid-waves-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <p class="glass-pill"><span class="status-dot" aria-hidden="true"></span>Currently accepting new partners</p>
+          <p class="glass-pill">Pilot · for brands doing $100k+ a month</p>
+          <span class="glass-pill glass-pill--sm">Ecom</span>
+          <span class="glass-pill glass-pill--sm">Fintech</span>
+        </div>
+        <div class="spec__row">
+          <span class="tag">Ecom</span>
+          <span class="tag">Fintech</span>
+          <span class="tag tag--outline">NGO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADER ============================================================== -->
+  <section class="spec" id="header" aria-labelledby="header-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="header-title">Header</h2>
+        <p class="t-caption">site-header (transparent over an image hero, white after scroll, as on the home page) and site-header--solid (white from the start, as at the top of this page). The mobile menu opens from the menu button. Snippet: _design/partials/header.html.</p>
+      </div>
+      <div class="demo-img" style="padding: 0; min-height: 220px" inert>
+        <img class="demo-img__bg" src="/images/site/bg-group-03-768.webp" alt="" width="768" height="432" loading="lazy" decoding="async">
+        <header class="site-header" style="position: absolute">
+          <div class="wrap site-header__bar">
+            <span class="site-header__logo"><img class="logo-light" src="/images/brand/seba-lockup-white.webp" alt="Seba Agency" width="908" height="162"></span>
+            <nav class="site-nav" aria-label="Example"><ul><li><a href="/#services">Services</a></li><li><a href="/#results">Results</a></li><li><a href="/#creator-army">Creator Army</a></li><li><a href="/#process">Process</a></li><li><a href="/#faq">FAQ</a></li></ul></nav>
+            <span class="btn btn--header">Book a call</span>
+          </div>
+        </header>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION SHELLS ====================================================== -->
+  <div class="spec" id="sections" style="padding-bottom: 0">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title">Section shells</h2>
+        <p class="t-caption">section section--light with an optional blob (blob--left or blob--right), section--surface, section--dark, section--image with section__bg. Every section has the same top and bottom padding. Standard head: section-head with label, headline and one line.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--light" aria-labelledby="shell-light">
+    <div class="blob blob--left" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label">What we do</p>
+        <h2 class="t-headline" id="shell-light">Creative decides whether paid ads work. We help you get it right.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="shell-surface">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <p class="t-label">How it works</p>
+        <h2 class="t-headline" id="shell-surface">Stop guessing. Start scaling.</h2>
+        <p class="t-body">Weekly sessions, weekly ad concepts, weekly reports. You always know what we are doing and why.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="shell-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="t-headline" id="shell-dark">Sound familiar?</h2>
+        <p class="t-body t-body--light">Most agencies are decent at ads and know nothing about your brand. We work as your partner: we learn your brand inside out, and we only earn more when you do.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--image" aria-labelledby="shell-image">
+    <img class="section__bg" src="/images/site/bg-solo-02-1280.webp" srcset="/images/site/bg-solo-02-640.webp 640w, /images/site/bg-solo-02-1280.webp 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label t-label--light">Message from our founder</p>
+        <h2 class="t-headline" id="shell-image">Nothing excites us more than seeing our clients win. If we're in, we're all in.</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE HEROES ========================================================= -->
+  <div class="spec" id="heroes" style="padding-bottom: 0">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title">Page heroes</h2>
+        <p class="t-caption">page-hero--image (full bleed image, display or headline type, sub, buttons) as below. The light hero is at the top of this page. Both start under the fixed header.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-hero page-hero--image" aria-labelledby="hero-demo">
+    <img class="page-hero__bg" src="/images/site/bg-group-03-1536.webp" srcset="/images/site/bg-group-03-768.webp 768w, /images/site/bg-group-03-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="864" loading="lazy" decoding="async">
+    <div class="wrap">
+      <div class="page-hero__copy">
+        <a class="back-link back-link--light page-hero__back" href="/case-studies.html">Case studies</a>
+        <p class="glass-pill"><span class="status-dot" aria-hidden="true"></span>Currently accepting new partners</p>
+        <h2 class="page-hero__title t-display" id="hero-demo">Some of our wins.</h2>
+        <p class="page-hero__sub t-body t-body--light">We run your Meta and TikTok ads, built on research into your customers, and coach you on the whole store every week.</p>
+        <div class="page-hero__actions">
+          <a class="btn btn--light" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book a free 20 min call (opens in a new tab)"><span>Book a free <span data-decision="call-length">20 min</span> call</span></a>
+          <a class="text-link text-link--light" href="/#results">See the results</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS =============================================================== -->
+  <section class="spec" id="stats" aria-labelledby="stats-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="stats-title">Stat rows</h2>
+        <p class="t-caption">stats with 3 items (default), stats--2, stats--4 and stats--dark. Numbers separated by hairlines, no boxes. Every figure names its period.</p>
+      </div>
+      <div class="spec__stack" style="gap: var(--sp-64)">
+        <dl class="stats" style="margin-top: 0">
+          <div class="stat"><dt class="sr-only">Revenue year over year</dt><dd class="number" data-decision="mm-yoy">+501 %</dd><dd class="stat__label" data-decision="mm-yoy">revenue year over year (Oct 2025 to Oct 2026)</dd></div>
+          <div class="stat"><dt class="sr-only">Average monthly growth</dt><dd class="number">+17.2 %</dd><dd class="stat__label">average monthly growth, 14 months in a row</dd></div>
+          <div class="stat"><dt class="sr-only">Quarter over quarter</dt><dd class="number">+51 %</dd><dd class="stat__label">quarter over quarter (Q1 to Q2 2026)</dd></div>
+        </dl>
+        <dl class="stats stats--4" style="margin-top: 0">
+          <div class="stat"><dt class="sr-only">Men Mansion revenue year over year</dt><dd class="number" data-decision="mm-yoy">+501 %</dd><dd class="stat__label" data-decision="mm-yoy">Men Mansion, revenue year over year</dd></div>
+          <div class="stat"><dt class="sr-only">Men Mansion average monthly growth</dt><dd class="number">+17.2 %</dd><dd class="stat__label">Men Mansion, average monthly growth</dd></div>
+          <div class="stat"><dt class="sr-only">Men Mansion quarter over quarter</dt><dd class="number">+51 %</dd><dd class="stat__label">Men Mansion, quarter over quarter</dd></div>
+          <div class="stat"><dt class="sr-only">Sendmonee registration growth</dt><dd class="number">37 %</dd><dd class="stat__label">Sendmonee, month over month registration growth</dd></div>
+        </dl>
+        <div class="demo-dark">
+          <dl class="stats stats--2 stats--dark" style="margin-top: 0">
+            <div class="stat"><dt class="sr-only">Active creators</dt><dd class="number">20+</dd><dd class="stat__label">active creators after 90 days</dd></div>
+            <div class="stat"><dt class="sr-only">Approved videos</dt><dd class="number">150+</dd><dd class="stat__label">approved videos after 90 days</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE CARDS ========================================================= -->
+  <section class="spec" id="cards" aria-labelledby="cards-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="cards-title">Image cards and card grids</h2>
+        <p class="t-caption">img-card (sizes --lg, default, --sm) in card-grid--feature (one big plus two), card-grid--3 and card-grid--2. The whole card is the link through the title.</p>
+      </div>
+      <div class="spec__stack">
+        <div class="card-grid card-grid--feature">
+          <article class="img-card">
+            <img class="img-card__bg" src="/images/site/case-man-bottle.webp" alt="" width="562" height="1000" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">Ecom</span></div>
+            <div class="img-card__body">
+              <p class="number img-card__number" data-decision="mm-yoy">+501 %</p>
+              <p class="img-card__metric">year over year</p>
+              <h3 class="title"><a class="img-card__link" href="/case-studies/men-mansion.html">Men Mansion</a></h3>
+              <p class="img-card__text">Built from zero paid channels, on the account since the store's first month of revenue.</p>
+            </div>
+          </article>
+          <article class="img-card">
+            <img class="img-card__bg" src="/images/site/bg-green-grain-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">Fintech</span></div>
+            <div class="img-card__body">
+              <div class="img-card__numbers">
+                <div><p class="number img-card__number" style="font-size: clamp(40px, 3.6vw, 64px)">37 %</p><p class="img-card__metric">month over month registration growth</p></div>
+              </div>
+              <h3 class="title"><a class="img-card__link" href="/case-studies/sendmonee.html">Sendmonee</a></h3>
+              <p class="img-card__text">Fractional CMO for a pre-launch P2P remittance platform, building paid acquisition from scratch across four diaspora markets.</p>
+            </div>
+          </article>
+          <article class="img-card">
+            <img class="img-card__bg" src="/images/site/bg-solo-02-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">NGO</span></div>
+            <div class="img-card__body">
+              <h3 class="title"><a class="img-card__link" href="/case-studies/drops.html">DROPS</a></h3>
+              <p class="img-card__text">Millions of views and real policy shifts for an Afghan women's rights think tank, across five regions since 2023.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="card-grid card-grid--3">
+          <article class="img-card img-card--sm">
+            <img class="img-card__bg" src="/images/site/bg-vivid-waves-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">Ecom</span></div>
+            <div class="img-card__body"><h3 class="title"><a class="img-card__link" href="/case-studies/men-mansion.html">Men Mansion</a></h3></div>
+          </article>
+          <article class="img-card img-card--sm">
+            <img class="img-card__bg" src="/images/site/bg-green-grain-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">Fintech</span></div>
+            <div class="img-card__body"><h3 class="title"><a class="img-card__link" href="/case-studies/sendmonee.html">Sendmonee</a></h3></div>
+          </article>
+          <article class="img-card img-card--sm">
+            <img class="img-card__bg" src="/images/site/bg-solo-02-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">NGO</span></div>
+            <div class="img-card__body"><h3 class="title"><a class="img-card__link" href="/case-studies/drops.html">DROPS</a></h3></div>
+          </article>
+        </div>
+
+        <div class="card-grid card-grid--2">
+          <article class="img-card">
+            <img class="img-card__bg" src="/images/site/bg-green-grain-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">Fintech</span></div>
+            <div class="img-card__body">
+              <h3 class="title"><a class="img-card__link" href="/case-studies/sendmonee.html">Sendmonee</a></h3>
+              <p class="img-card__text">Fractional CMO for a pre-launch P2P remittance platform, building paid acquisition from scratch across four diaspora markets.</p>
+            </div>
+          </article>
+          <article class="img-card">
+            <img class="img-card__bg" src="/images/site/bg-solo-02-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="img-card__top"><span class="glass-pill glass-pill--sm">NGO</span></div>
+            <div class="img-card__body">
+              <h3 class="title"><a class="img-card__link" href="/case-studies/drops.html">DROPS</a></h3>
+              <p class="img-card__text">Millions of views and real policy shifts for an Afghan women's rights think tank, across five regions since 2023.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES ============================================================== -->
+  <section class="spec" id="quotes" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="quotes-title">Quotes</h2>
+        <p class="t-caption">quote-card (big quote on an image, with a link to the case study) and small-testimonial (one short line with a name), light and dark.</p>
+      </div>
+      <div class="spec__stack">
+        <figure class="quote-card" style="margin-top: 0">
+          <img class="quote-card__bg" src="/images/site/bg-violet-coral-768.webp" alt="" width="768" height="432" loading="lazy" decoding="async">
+          <blockquote class="quote-card__quote">
+            <p>Our biggest issue now is making sure we have enough product to keep up.</p>
+          </blockquote>
+          <figcaption class="quote-card__meta">
+            <span>Lucas, CEO at Men Mansion</span>
+            <a class="text-link text-link--light" href="/case-studies/men-mansion.html">Read the case study</a>
+          </figcaption>
+          <img class="quote-card__logo" src="/images/logos/clients/mm.webp" alt="" width="465" height="51" loading="lazy" decoding="async">
+        </figure>
+        <figure class="small-testimonial small-testimonial--light" style="margin-top: 0">
+          <blockquote><p>“Working with Seba Agency showed me what it means to work with somebody who actually cares.”</p></blockquote>
+          <figcaption>Nahid S., client</figcaption>
+        </figure>
+        <div class="demo-dark">
+          <figure class="small-testimonial" style="margin-top: 0">
+            <blockquote><p>“Working with Seba Agency showed me what it means to work with somebody who actually cares.”</p></blockquote>
+            <figcaption>Nahid S., client</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT =============================================================== -->
+  <section class="spec" id="split" aria-labelledby="split-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="split-title">Split layout</h2>
+        <p class="t-caption">split with split__text and split__visual, alternating with split--flip. The visual is a visual-panel that hosts floating UI cards, a phone or a graphic.</p>
+      </div>
+      <article class="split" style="margin-top: 0">
+        <div class="split__text">
+          <h3 class="t-title">Creative strategy</h3>
+          <p class="t-body">Clear angles, messaging logic, emotional triggers and storyboard structures. A repeatable process your team can use to produce profitable concepts every week.</p>
+        </div>
+        <figure class="split__visual visual-panel" aria-label="Illustrative example of a creative brief">
+          <img class="visual-panel__bg" src="/images/site/bg-green-grain-1280.webp" srcset="/images/site/bg-green-grain-640.webp 640w, /images/site/bg-green-grain-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 800px" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="ui-card float" style="--r: -3deg; left: 7%; top: 12%; width: min(46%, 300px)">
+            <p class="ui-card__label">Angle</p>
+            <p class="t-label" style="color: var(--ink); font-weight: 600">Problem first</p>
+          </div>
+          <div class="ui-card float float--slow" style="--r: 2deg; right: 7%; bottom: 14%; width: min(46%, 300px)">
+            <p class="ui-card__label">Hook</p>
+            <p class="t-label" style="color: var(--ink); font-weight: 600">Before and after, shown in the first shot</p>
+          </div>
+          <figcaption class="ui-caption">Illustrative example</figcaption>
+        </figure>
+      </article>
+      <article class="split split--flip">
+        <div class="split__text">
+          <h3 class="t-title">Ad management</h3>
+          <p class="t-body">We take full ownership of your paid ads on Meta and TikTok, from strategy and targeting to testing and scaling. The goal is simple: better performance and lower acquisition costs.</p>
+        </div>
+        <figure class="split__visual visual-panel" aria-label="Illustrative example of ad metrics">
+          <img class="visual-panel__bg visual-panel__bg--flip" src="/images/site/bg-solo-02-1280.webp" srcset="/images/site/bg-solo-02-640.webp 640w, /images/site/bg-solo-02-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 800px" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <div class="ui-card float" style="--r: 2.5deg; right: 9%; top: 30%; min-width: 210px">
+            <p class="ui-card__label">ROAS</p>
+            <p class="ui-card__value">4.2x</p>
+            <p class="ui-card__note">creator ads, last 30 days</p>
+          </div>
+          <figcaption class="ui-caption">Illustrative example</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ ================================================================= -->
+  <section class="spec" id="faq" aria-labelledby="faq-spec-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="faq-spec-title">FAQ</h2>
+        <p class="t-caption">faq-list with details and summary.faq-question. Native, works without JavaScript.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary class="faq-question">How are you different from other agencies?</summary>
+          <p>Most agencies apply the same template to every client. We do not. Before we do anything, we spend time understanding your brand, audience, product and competitors. Every strategy is specific to you, and you get clear reporting every week.</p>
+        </details>
+        <details>
+          <summary class="faq-question">Do you offer a guarantee?</summary>
+          <p data-decision="guarantee">We do not promise a revenue number. What we guarantee is complete transparency, fast communication and a relentless drive to improve results. If something is not working, we find it quickly, test alternatives and adapt.</p>
+        </details>
+        <details>
+          <summary class="faq-question">What happens on the call?</summary>
+          <p><span data-decision="call-length">30 minutes</span>. We look at your account and numbers together, tell you what we would do first and whether we are a fit. No hard sell.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND ============================================================ -->
+  <div class="spec" style="padding-bottom: 0">
+    <div class="wrap">
+      <div class="spec__head" id="cta">
+        <h2 class="t-title">CTA band</h2>
+        <p class="t-caption">cta-band: full bleed image, display headline low and left, one line, one white button. Keep id="call-to-action" so links can point to it.</p>
+      </div>
+    </div>
+  </div>
+  <section class="cta-band" id="call-to-action" aria-labelledby="cta-title">
+    <img class="cta-band__bg" src="/images/site/bg-selfie-01-1536.webp" srcset="/images/site/bg-selfie-01-768.webp 768w, /images/site/bg-selfie-01-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="864" loading="lazy" decoding="async">
+    <div class="wrap cta-band__inner">
+      <h2 class="display" id="cta-title">Let's work together.</h2>
+      <p class="body body--light">Book a <span data-decision="call-length">20 minute</span> call. We review your brand and show you three to five ways to scale profitably.</p>
+      <a class="btn btn--light" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book your free intro call (opens in a new tab)">Book your free intro call</a>
+    </div>
+  </section>
+
+  <!-- PROSE =============================================================== -->
+  <section class="spec" id="prose" aria-labelledby="prose-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="prose-title">Prose</h2>
+        <p class="t-caption">prose for long text (legal pages, case study bodies): about 68 characters per line, h2, h3, p, ul, ol, nested lists, table (inside table-wrap), links, strong, callout. Shown here with text from the privacy policy and the policies; the wording of legal pages is never changed, only their look.</p>
+      </div>
+      <div class="doc-layout">
+        <div class="doc-layout__aside toc">
+          <p class="toc__heading">Contents</p>
+          <ul>
+            <li><a href="#p-hosting">Hosting and server log files</a></li>
+            <li><a href="#p-cookies">Cookies and storage</a></li>
+            <li><a href="#p-levels">Data levels</a></li>
+          </ul>
+        </div>
+        <div class="doc-layout__main">
+          <div class="prose">
+            <h2 id="p-hosting">2. Hosting and server log files</h2>
+            <p>This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Each time you open a page, your browser automatically sends information that GitHub records in server log files:</p>
+            <ul>
+              <li>IP address</li>
+              <li>Date and time of the request</li>
+              <li>Page or file requested</li>
+              <li>Referrer URL (the page you came from)</li>
+              <li>Browser type and version, operating system</li>
+            </ul>
+            <p>This data is needed to deliver the website and to protect it against attacks. The legal basis is our legitimate interest in a secure and reliable website (Art. 6(1)(f) GDPR). We do not combine this data with other data. GitHub stores log data in accordance with its own retention policies; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</p>
+
+            <h2 id="p-cookies">3. Cookies and storage on your device</h2>
+            <p>Under § 25 of the German Telecommunications Digital Services Data Protection Act (TDDDG), storing information on your device, or reading it from your device, requires your consent unless it is strictly necessary for a service you have requested.</p>
+            <h3>Optional (only with your consent, § 25(1) TDDDG)</h3>
+            <ul>
+              <li><strong>PostHog analytics cookies</strong> (see section 4).</li>
+              <li><strong>Microsoft Clarity</strong> and its cookies (see section 4).</li>
+              <li><strong>YouTube</strong> (see section 5). The video only loads after you click play.</li>
+            </ul>
+            <h3>Access to systems</h3>
+            <ol>
+              <li>Access is requested from, and approved by, the Managing Director.</li>
+              <li>The person confirms the security baseline (<a href="/policies/information-security-policy.html">Information Security Policy</a>, section 4) and signs the confidentiality commitment (<a href="/policies/internal-data-protection-policy.html">Internal Data Protection Policy</a>, Annex).</li>
+              <li>Access is set up at the lowest suitable role and recorded in the access register with the date.</li>
+            </ol>
+            <div class="callout">
+              <p><strong>Right to object (Art. 21 GDPR)</strong></p>
+              <p>Where we process your data on the basis of our legitimate interests (Art. 6(1)(f) GDPR), you have the right to object at any time on grounds relating to your particular situation. You can object to the use of your data for direct marketing at any time, without giving reasons.</p>
+            </div>
+
+            <h2 id="p-levels">Data levels</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Level</th><th>Description</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td>Public</td><td>Approved for publication</td><td>Website content, published case studies</td></tr>
+                  <tr><td>Internal</td><td>Business information not meant for the public; low harm if disclosed</td><td>Internal processes, templates, meeting notes</td></tr>
+                  <tr><td>Confidential</td><td>Personal data and client business data; disclosure could harm people or clients</td><td>Creator usernames and IDs, order IDs, SKU quantities, commission amounts, client ad performance, contact details</td></tr>
+                  <tr><td>Restricted</td><td>Disclosure would give access to systems or cause serious harm</td><td>Passwords, API keys and tokens, the n8n encryption key, SSH keys, bank or payment data</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>When in doubt, the higher level applies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM CARD =========================================================== -->
+  <section class="spec" id="forms" aria-labelledby="forms-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="forms-title">Form card</h2>
+        <p class="t-caption">form-card hosts an embedded third party form (the Tally iframe on /scale/ and /creator-army/). Light by default, form-card--dark on dark sections. Here the iframe is replaced by a placeholder so no request leaves the page.</p>
+      </div>
+      <div class="spec__stack">
+        <div class="form-card">
+          <div class="form-card__head">
+            <h3 class="t-title">Apply for the pilot</h3>
+            <p class="t-caption">Pilot · for brands doing $100k+ a month</p>
+          </div>
+          <div class="demo-frame"><p class="t-caption">Embedded form</p></div>
+        </div>
+        <div class="demo-dark">
+          <div class="form-card form-card--dark">
+            <div class="form-card__head">
+              <h3 class="t-title">Apply for the pilot</h3>
+              <p class="t-caption t-caption--light">Pilot · for brands doing $100k+ a month</p>
+            </div>
+            <div class="demo-frame"><p class="t-caption t-caption--light">Embedded form</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREADCRUMB ========================================================== -->
+  <section class="spec" id="crumbs" aria-labelledby="crumbs-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="crumbs-title">Back link and breadcrumb</h2>
+        <p class="t-caption">back-link and crumbs, small in the label style. Add -light (back-link--light, crumbs--light) on images and dark.</p>
+      </div>
+      <div class="spec__stack">
+        <div class="spec__row">
+          <a class="back-link" href="/case-studies.html">Case studies</a>
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/case-studies.html">Case studies</a></li><li aria-current="page">Men Mansion</li></ol></nav>
+        </div>
+        <div class="demo-dark spec__row">
+          <a class="back-link back-link--light" href="/case-studies.html">Case studies</a>
+          <nav class="crumbs crumbs--light" aria-label="Breadcrumb on dark"><ol><li><a href="/case-studies.html">Case studies</a></li><li aria-current="page">Men Mansion</li></ol></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS =============================================================== -->
+  <section class="spec" id="facts" aria-labelledby="facts-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="facts-title">Facts</h2>
+        <p class="t-caption">facts: label and value pairs under a hero (case study: duration, services). Values can hold tags. facts--dark on dark and images.</p>
+      </div>
+      <dl class="facts" style="margin-top: 0">
+        <div><dt>Duration</dt><dd>15 months, ongoing</dd></div>
+        <div><dt>Services</dt><dd class="facts__tags"><span class="tag tag--outline">Meta Ads</span><span class="tag tag--outline">TikTok Ads</span><span class="tag tag--outline">Creative Strategy</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- UI CARDS ============================================================ -->
+  <section class="spec" id="ui" aria-labelledby="ui-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="ui-title">Floating UI cards</h2>
+        <p class="t-caption">ui-card (white, soft shadow, rotated by at most 3 degrees with --r), slow drift with float and float--slow, and the caption "Illustrative example" (ui-caption on images, ui-caption--ink on light). Place them with inline offsets inside a visual-panel.</p>
+      </div>
+      <figure class="visual-panel" style="max-width: 760px" aria-label="Illustrative example of ad metrics">
+        <img class="visual-panel__bg" src="/images/site/bg-vivid-waves-1280.webp" srcset="/images/site/bg-vivid-waves-640.webp 640w, /images/site/bg-vivid-waves-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 760px" alt="" width="1280" height="720" loading="lazy" decoding="async">
+        <div class="ui-card float" style="--r: -2.5deg; left: 8%; top: 14%; min-width: 230px">
+          <p class="ui-card__label">ROAS</p>
+          <p class="ui-card__value">4.2x</p>
+          <p class="ui-card__note">creator ads, last 30 days</p>
+          <span class="ui-card__bar" aria-hidden="true"><span style="--fill: 78%"></span></span>
+        </div>
+        <div class="ui-card float float--slow" style="--r: 2deg; right: 8%; bottom: 16%">
+          <p class="ui-card__label">Hook rate</p>
+          <p class="ui-card__value ui-card__value--sm">41 %</p>
+          <svg class="ui-card__spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 C 18 24, 24 18, 38 20 S 58 10, 72 13 S 96 4, 118 6" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <figcaption class="ui-caption">Illustrative example</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FOOTER NOTE ========================================================= -->
+  <section class="spec" id="footer" aria-labelledby="footer-spec-title">
+    <div class="wrap">
+      <div class="spec__head">
+        <h2 class="t-title" id="footer-spec-title">Footer</h2>
+        <p class="t-caption">site-footer is the black block below, the same on every page. Snippet: _design/partials/footer.html.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <img src="/images/brand/seba-lockup-white.webp" alt="Seba Agency" width="908" height="162" loading="lazy" decoding="async">
+        <p>Your growth partner</p>
+      </div>
+      <nav class="site-footer__col" aria-labelledby="footer-company">
+        <p class="site-footer__heading" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/case-studies.html">Case studies</a></li>
+          <li><a href="/#creator-army">Creator Army</a></li>
+          <li><a href="mailto:info@sebaagency.com">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-labelledby="footer-legal">
+        <p class="site-footer__heading" id="footer-legal">Legal</p>
+        <ul>
+          <li><a href="/legal/privacy-policy.html">Privacy policy</a></li>
+          <li><a href="/legal/impressum.html">Impressum</a></li>
+          <li><a href="/policies.html">Policies</a></li>
+          <li><button class="footer-button" type="button" data-consent-settings>Cookie settings</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Seba Agency UG, Munich</p>
+      <p>Results vary and depend on your product, margins and market. Not affiliated with Meta Platforms, Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js" defer></script>
+</body>
+</html>

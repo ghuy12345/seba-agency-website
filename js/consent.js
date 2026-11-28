@@ -86,20 +86,33 @@
     } catch (e) {}
   }
 
+  // Look of the banner. Self-contained on purpose: it must work on every page,
+  // including old pages that do not load css/site.css. All rules are scoped to #consent-banner.
   function injectStyles() {
     if (document.getElementById('consent-styles')) return;
     var css =
-      '#consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;' +
-      'background:#0a0a0a;color:#d4d4d4;border:1px solid #262626;border-radius:16px;padding:20px;' +
-      'font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.55;box-shadow:0 10px 40px rgba(0,0,0,.5)}' +
-      '#consent-banner p{margin:0 0 16px}' +
-      '#consent-banner a{color:#fff;text-decoration:underline;text-underline-offset:2px}' +
-      '#consent-banner .consent-title{color:#fff;font-weight:600;font-size:15px;margin-bottom:6px}' +
-      '#consent-banner .consent-actions{display:flex;gap:10px;flex-wrap:wrap}' +
-      '#consent-banner button{flex:1 1 140px;padding:10px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;' +
-      'background:#fff;color:#000;border:1px solid #fff}' +
-      '#consent-banner button:hover{background:#e5e5e5}' +
-      '#consent-banner button:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+      '#consent-banner{position:fixed;left:16px;right:16px;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;' +
+      'box-sizing:border-box;margin:0;padding:12px 14px 14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;' +
+      'max-height:calc(100vh - 32px);max-height:min(max(30vh,240px),calc(100vh - 32px));' +
+      'max-height:min(max(30svh,240px),calc(100svh - 32px));' +
+      'background:#fff;color:#525252;border:1px solid #e5e5e5;border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.14);' +
+      'font-family:Inter,"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;line-height:1.38;' +
+      'font-weight:400;letter-spacing:normal;text-transform:none;text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}' +
+      '#consent-banner *{box-sizing:border-box}' +
+      '#consent-banner .consent-title{margin:0 0 3px;color:#0a0a0a;font-size:13.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em}' +
+      '#consent-banner p{margin:0 0 10px;padding:0;overflow-y:auto;color:#525252;font-size:12px;line-height:1.38}' +
+      '#consent-banner a{color:#0a0a0a;font-weight:500;text-decoration:underline;text-underline-offset:2px}' +
+      '#consent-banner .consent-actions{display:flex;gap:8px}' +
+      '#consent-banner button{flex:1 1 0;min-width:0;min-height:38px;margin:0;padding:0 16px;border-radius:999px;' +
+      'font:inherit;font-size:13.5px;font-weight:500;line-height:1;letter-spacing:normal;text-transform:none;cursor:pointer;' +
+      'background:#0a0a0a;color:#fff;border:1px solid #0a0a0a;transition:background-color .2s,color .2s}' +
+      '#consent-banner button[data-consent="denied"]{background:#fff;color:#0a0a0a}' +
+      '#consent-banner button:hover{background:#2a2a2a;color:#fff}' +
+      '#consent-banner button[data-consent="denied"]:hover{background:#f5f5f5;color:#0a0a0a}' +
+      '#consent-banner button:focus-visible,#consent-banner a:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}' +
+      '@media (min-width:641px){#consent-banner{right:auto;width:420px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);padding:18px 20px 20px;font-size:13px;line-height:1.4}' +
+      '#consent-banner .consent-title{font-size:15px}#consent-banner p{font-size:13px;line-height:1.4;margin-bottom:14px}#consent-banner button{min-height:40px;font-size:14px}}' +
+      '@media (prefers-reduced-motion:reduce){#consent-banner button{transition:none}}';
     var style = document.createElement('style');
     style.id = 'consent-styles';
     style.textContent = css;

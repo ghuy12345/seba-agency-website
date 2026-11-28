@@ -1,0 +1,51 @@
+<!-- ==========================================================================
+     Site header with mobile menu. First thing inside <body>.
+     - Pages WITHOUT an image hero (text pages, legal, case study lists): keep
+       class="site-header site-header--solid" (white from the start).
+     - Pages that start with a full bleed image hero (like the home page): use
+       class="site-header" (transparent, turns white after scrolling).
+     The header is fixed: start the page with a page hero (it clears the header) or give the first
+     section padding-top: var(--header-h).
+     Needs <script src="/js/site.js" defer></script> at the end of the page (see footer.html).
+     All links are root-absolute so they work from any folder.
+     ========================================================================== -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header site-header--solid" data-header>
+  <div class="wrap site-header__bar">
+    <a class="site-header__logo" href="/" aria-label="Seba Agency, home">
+      <img class="logo-light" src="/images/brand/seba-lockup-white.webp" alt="Seba Agency" width="908" height="162">
+      <img class="logo-dark" src="/images/brand/seba-lockup-black.webp" alt="" width="908" height="162">
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#results">Results</a></li>
+        <li><a href="/#creator-army">Creator Army</a></li>
+        <li><a href="/#process">Process</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--header" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book a call (opens in a new tab)">Book a call</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="menu-toggle__lines" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#results">Results</a></li>
+        <li><a href="/#creator-army">Creator Army</a></li>
+        <li><a href="/#process">Process</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--light" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book a free 20 min call (opens in a new tab)"><span>Book a free <span data-decision="call-length">20 min</span> call</span></a>
+  </div>
+</header>
