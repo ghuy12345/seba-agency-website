@@ -363,7 +363,85 @@
 
   /* ---- Creator Army ---- */
   scenes.army = function (is) {
+    var section = $('.army');
+    var fan = $('.fan');
+    if (!section || !fan) return undefined;
+    var cards = $$('.fan__card', fan);
+    // Cards open in pairs, the pair next to the winner first
+    var pair = function (card) { return Math.abs(parseFloat(card.style.getPropertyValue('--a'))) / 10 - 1; };
+    var open = function (timeline, from, duration, step, ease) {
+      cards.forEach(function (card) {
+        timeline.fromTo(card, { '--open': from }, { '--open': 1, duration: duration, ease: ease }, pair(card) * step);
+      });
+    };
+    var waved = false;
+    var wave = gsap.timeline({ paused: true });
+    cards.forEach(function (card) {
+      wave.fromTo(card, { '--glow': 0 }, { '--glow': 0.25, duration: DUR.base, ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, pair(card) * 0.11);
+    });
+    // Hover is allowed only on the open hand
+    var settle = function (progress) {
+      var done = progress > 0.99;
+      fan.classList.toggle('is-open', done);
+      if (done && !waved) { waved = true; wave.play(); }
+    };
 
+    if (is.desktop) {
+      // Tied to the scroll, not pinned. Complete once the section has reached the header,
+      // which is also where the link to #creator-army lands.
+      var header = $('[data-header]');
+      var timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 45%',                    // the folded stack is just coming into view
+          end: function () { return 'top ' + ((header ? header.offsetHeight : 80) + 8) + 'px'; },
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+          // Loaded or jumped below the scene: the hand is already open, no wave
+          onRefresh: function (self) {
+            if (self.progress > 0.99) { waved = true; fan.classList.add('is-open'); }
+          }
+        }
+      });
+      open(timeline, 0.14, 0.6, 0.12, 'power2.inOut');
+      timeline.eventCallback('onUpdate', function () { settle(timeline.progress()); });
+    } else {
+      var reveal = enter(fan, function (tl) { open(tl, 0.24, 0.8, 0.14, EASE.state); }, 'top 55%');
+      if (reveal) reveal.eventCallback('onComplete', function () { settle(1); });
+      else { waved = true; fan.classList.add('is-open'); }
+    }
+
+    // One beat on the Winner label as it comes into view
+    var label = $('.winner-pill', fan);
+    enter(label, function (tl) {
+      tl.to(label, { scale: 1.12, duration: DUR.base, ease: EASE.state, delay: 0.15, yoyo: true, repeat: 1 })
+        .set(label, { clearProps: 'transform' });
+    }, 'top 88%');
+
+    // The two pilot figures rise once. No counting: they are targets.
+    $$('.army__stats .number').forEach(function (number, i) {
+      if (number.getBoundingClientRect().top < window.innerHeight) return;
+      ScrollTrigger.create({
+        trigger: number,
+        start: 'top 92%',
+        once: true,
+        onEnter: function () { if (number.getBoundingClientRect().bottom > 0) Seba.riseLines(number, i * 90); }
+      });
+    });
+
+    // Background lags a little behind the page
+    section.style.setProperty('--bg-over', '48px');
+    gsap.fromTo($('.army__bg'), { '--bg-y': '-48px' }, {
+      '--bg-y': '48px',
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+
+    return function () {
+      wave.kill();
+      fan.classList.remove('is-open');
+      section.style.removeProperty('--bg-over');
+    };
   };
   /* ---- end Creator Army ---- */
 
@@ -375,7 +453,98 @@
 
   /* ---- Process ---- */
   scenes.process = function (is) {
+    var ring = $('.loop__ring');
+    if (!ring) return undefined;
+    var arcs = $$('.loop__arc', ring);
+    var arrows = $$('.loop__arrow', ring);
+    var nodes = $$('.loop__node', ring);
+    var steps = $$('.step');
+    var marker = $('.loop__marker', ring);
+    var mark = $('image', ring);
+    var TRACE = 1.4;                       // seconds once around the ring
+    var SHARE = [0, 0.375, 0.75, 1];       // where each arc starts, as a share of the circle
 
+    enter(ring, function (tl) {
+      gsap.set(arcs, { visibility: 'hidden', attr: { 'stroke-dasharray': '1 2', 'stroke-dashoffset': 1 } });
+      gsap.set(arrows, { opacity: 0 });
+      gsap.set(mark, { opacity: 0, scale: 0.92, transformOrigin: '50% 50%' });
+
+      // The marker rides on the drawing head, clockwise from node 1 (-135deg)
+      var head = { at: 0 };
+      tl.set(marker, { opacity: 1 }, 0.001)
+        .to(head, {
+          at: 1,
+          duration: TRACE,
+          ease: 'none',
+          onUpdate: function () {
+            var angle = (head.at * 360 - 135) * Math.PI / 180;
+            marker.setAttribute('cx', (200 + 180 * Math.cos(angle)).toFixed(2));
+            marker.setAttribute('cy', (200 + 180 * Math.sin(angle)).toFixed(2));
+          }
+        }, 0)
+        .to(marker, { opacity: 0, duration: DUR.base, ease: 'none' }, TRACE);
+
+      arcs.forEach(function (arc, i) {
+        var at = SHARE[i] * TRACE;
+        // Shown only from its turn on, so the round caps leave no dots before
+        tl.set(arc, { visibility: 'visible' }, at + 0.001)
+          .to(arc, { attr: { 'stroke-dashoffset': 0 }, duration: (SHARE[i + 1] - SHARE[i]) * TRACE, ease: 'none' }, at);
+      });
+      [0.1875, 0.5625, 0.875].forEach(function (share, i) {
+        tl.to(arrows[i], { opacity: 1, duration: DUR.fast, ease: 'none' }, share * TRACE);
+      });
+
+      // Each stage answers as the head reaches its node
+      var pulse = { scale: 1.08, duration: 0.22, ease: 'power1.inOut', yoyo: true, repeat: 1 };
+      steps.forEach(function (step, i) {
+        var title = $('.title', step);
+        var centre = $('circle', nodes[i]);
+        var at = SHARE[i] * TRACE;
+        // The title grows away from its aligned edge (right for steps 1 and 3 on wide screens)
+        gsap.set(title, { transformOrigin: is.desktop && i !== 1 ? '100% 50%' : '0% 50%' });
+        tl.to(nodes[i], Object.assign({ svgOrigin: centre.getAttribute('cx') + ' ' + centre.getAttribute('cy') }, pulse), at)
+          .to(title, Object.assign({}, pulse), at);
+      });
+
+      tl.to(mark, { opacity: 1, scale: 1, duration: DUR.slow, ease: EASE.state }, TRACE - 0.2)
+        .set(steps.map(function (step) { return $('.title', step); }), { clearProps: 'transform,transformOrigin' })
+        .add(function () {
+          arcs.forEach(function (arc) {
+            arc.removeAttribute('stroke-dasharray');
+            arc.removeAttribute('stroke-dashoffset');
+            arc.style.removeProperty('visibility');
+          });
+        });
+    }, 'center 70%');
+
+    // Pick a step or its node: its arc stays, the others step back. Mouse hovers, touch taps.
+    // The information is all in the text, so the list items are not made into controls.
+    var picked = 0;
+    var offs = [];
+    var show = function (n) {
+      picked = n;
+      if (n) ring.setAttribute('data-arc', n);
+      else ring.removeAttribute('data-arc');
+    };
+    var on = function (el, type, fn) {
+      el.addEventListener(type, fn);
+      offs.push(function () { el.removeEventListener(type, fn); });
+    };
+    steps.concat(nodes).forEach(function (el, index) {
+      var n = index % 3 + 1;
+      on(el, 'pointerenter', function (event) { if (event.pointerType === 'mouse') show(n); });
+      on(el, 'pointerleave', function (event) { if (event.pointerType === 'mouse') show(0); });
+      var touched = false;
+      on(el, 'pointerdown', function (event) { touched = event.pointerType !== 'mouse'; });
+      on(el, 'click', function () { if (touched) show(picked === n ? 0 : n); });
+    });
+
+    return function () {
+      offs.forEach(function (off) { off(); });
+      show(0);
+      marker.setAttribute('cx', '72.7');
+      marker.setAttribute('cy', '72.7');
+    };
   };
   /* ---- end Process ---- */
 

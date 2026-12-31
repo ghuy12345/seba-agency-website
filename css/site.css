@@ -2031,10 +2031,15 @@ html.is-modal { overflow: hidden; }
   aspect-ratio: 9 / 16;
   translate: -50% 0;
 }
+/* A card is two layers: .fan__card carries the angle (and the scroll movement),
+   .fan__face carries the look (and the hover movement). */
 .fan__card,
 .fan__winner {
   position: absolute;
   inset: 0;
+}
+.fan__face,
+.fan__winner {
   overflow: hidden;
   border: 5px solid var(--white);
   border-radius: 22px;
@@ -2043,8 +2048,9 @@ html.is-modal { overflow: hidden; }
 }
 .fan__card {
   transform-origin: 50% var(--pivot);
-  rotate: calc(var(--a) * 1deg);
+  rotate: calc(var(--a) * var(--open, 1) * 1deg);   /* --open: 1 is the resting hand */
 }
+.fan__face { position: absolute; inset: 0; }
 .fan__card img,
 .fan__winner > img {
   width: 100%;
@@ -2697,8 +2703,33 @@ html.is-modal { overflow: hidden; }
 /* ---- end Services: ecom consulting ---- */
 
 /* ---- Motion: Creator Army ---- */
+/* The hand folds behind the winner while --open is below 1: cards stand almost upright,
+   sit higher and a little smaller. All three follow the one value. */
+.fan__card { z-index: 0; transform: translate3d(0, calc((1 - var(--open, 1)) * var(--cw) * -0.7), 0); }
+.fan__face { transform: scale(calc(1 - (1 - var(--open, 1)) * 0.08)); }
 
+/* Wave of light from the centre outwards, once */
+.fan__face::after { content: ""; position: absolute; inset: 0; background: var(--white); opacity: var(--glow, 0); pointer-events: none; }
 
+/* The background reaches past the section by --bg-over, so it can lag behind the scroll */
+.army__bg {
+  top: calc(var(--bg-over, 0px) * -1);
+  height: calc(100% + var(--bg-over, 0px) * 2);
+  transform: translate3d(0, var(--bg-y, 0px), 0);
+}
+
+/* Hover, once the hand is open. The card box stays where it is, only the face moves,
+   and it never passes the winner or the copy. */
+@media (hover: hover) and (pointer: fine) {
+  .fan__card { transition: z-index 0s linear var(--dur-base); }
+  .fan__face { transition: translate var(--dur-base) var(--ease-state), rotate var(--dur-base) var(--ease-state), scale var(--dur-base) var(--ease-state); }
+  .fan.is-open :is(.fan__card, .fan__winner) { pointer-events: auto; }
+  .fan.is-open .fan__card:hover { z-index: 4; transition-delay: 0s; }
+  .fan.is-open .fan__card:hover .fan__face { translate: 0 -16px; rotate: calc(var(--a) * -0.1deg); scale: 1.05; }
+  /* Only the words and the button of the copy block catch the pointer, not its empty space */
+  .army__copy { pointer-events: none; }
+  .army__copy > * { pointer-events: auto; }
+}
 /* ---- end Creator Army ---- */
 
 /* ---- Motion: Case studies ---- */
@@ -2707,8 +2738,19 @@ html.is-modal { overflow: hidden; }
 /* ---- end Case studies ---- */
 
 /* ---- Motion: Process ---- */
+.process { overflow-x: clip; }                 /* the title pulse never widens the page */
+.loop__marker { fill: var(--ink); stroke: var(--white); stroke-width: 4; opacity: 0; pointer-events: none; }
+.loop__arc { transition: opacity var(--dur-base) var(--ease-state); }
 
+/* A step or its node picked (data-arc on the ring): the other two arcs step back */
+.loop__ring[data-arc] .loop__arc { opacity: 0.35; }
+.loop__ring[data-arc="1"] .loop__arc--1,
+.loop__ring[data-arc="2"] .loop__arc--2,
+.loop__ring[data-arc="3"] .loop__arc--3 { opacity: 1; }
 
+/* On wide screens the list lies over the ring: let the pointer through to the nodes */
+.steps { pointer-events: none; }
+.step { pointer-events: auto; }
 /* ---- end Process ---- */
 
 /* ---- Motion: Founder ---- */
