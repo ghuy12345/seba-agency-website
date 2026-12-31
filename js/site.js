@@ -194,6 +194,7 @@
     var group = belt.querySelector('.logos__list');
     var SPEED = 45; // px per second
     var beltWidth = 0;
+    var beltPad = 0;
     var beltSeen = false;
 
     var playBelt = function () {
@@ -205,6 +206,12 @@
       if (!belt.classList.contains('is-belt')) return;
       var width = group.getBoundingClientRect().width;
       if (!width) return;
+      // Whole pixels only: a fraction would shift the copies slightly and show at the restart
+      if (width % 1 > 0.01) {
+        beltPad = (beltPad + Math.ceil(width) - width) % 1;
+        track.style.setProperty('--belt-pad', beltPad + 'px');
+        width = Math.round(group.getBoundingClientRect().width);
+      }
       var need = Math.ceil(belt.clientWidth / width) + 1;
       while (track.children.length < need) {
         var copy = group.cloneNode(true);

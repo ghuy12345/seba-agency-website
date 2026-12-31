@@ -1799,7 +1799,7 @@ html.is-modal { overflow: hidden; }
 .logos.is-belt::after { z-index: 1; right: calc(var(--gutter) + 44px); background: linear-gradient(270deg, var(--white), rgba(255, 255, 255, 0)); }
 .logos__track { display: contents; }
 .logos.is-belt .logos__track { display: flex; width: max-content; height: 56px; }
-.logos.is-belt .logos__list { flex: none; flex-wrap: nowrap; justify-content: flex-start; gap: var(--belt-gap); padding-right: var(--belt-gap); }
+.logos.is-belt .logos__list { flex: none; flex-wrap: nowrap; justify-content: flex-start; gap: var(--belt-gap); padding-right: calc(var(--belt-gap) + var(--belt-pad, 0px)); }
 .logos.is-belt .logos__list li { flex: none; }
 .logos.is-belt .logos__list img { max-width: none; }
 .logos.is-belt .logos__toggle {
