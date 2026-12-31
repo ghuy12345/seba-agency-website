@@ -52,7 +52,7 @@ in case the owner revisits a decision.
 Decided (applied site wide except `scale/` and `bot/`):
 - `mm-yoy`: Men Mansion revenue year over year is **+546 %**, period **October 2025 to October 2026** (format "+546 %" with a plain space).
 - `call-length`: the call is **30 minutes**.
-- `brand-count`: **"Trusted by 30+ brands"**.
+- `brand-count`: **"Trusted by 34 brands"**.
 - `scale/` was deliberately not updated: the owner is reworking it. It still carries the old values until then.
 
 Still open: `guarantee` (FAQ answer vs the guarantee on /scale/), `sendmonee-valuation`, `illustrative` (the "Illustrative example"
