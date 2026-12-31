@@ -1073,11 +1073,7 @@ a.btn:focus-visible { border-radius: var(--radius-pill); }
   transition: background-size var(--dur-ui), background-color var(--dur-ui);
 }
 .faq-question:hover::after { background-color: var(--surface); }
-details[open] > .faq-question::after {
-  background:
-    linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat,
-    linear-gradient(var(--ink), var(--ink)) center / 2px 0 no-repeat;
-}
+details[open] > .faq-question::after { background-size: 14px 2px, 2px 0; }
 .faq-list details p,
 .faq__list details p {
   max-width: 40em;
@@ -2503,8 +2499,99 @@ html.is-modal { overflow: hidden; }
 /* ---- end Creator Army ---- */
 
 /* ---- Motion: Case studies ---- */
+/* Cards are shared: .case (homepage) and .img-card (list and other pages). Hover lifts the card
+   with transform, because [data-reveal] owns translate, so every transition is listed here. */
+.case,
+.img-card {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0);
+  transition: transform 0.32s var(--ease-state), box-shadow 0.32s var(--ease-state);
+}
+/* Grid entry: the delay sits on the reveal only, hover answers at once */
+:is(.case, .img-card)[data-reveal] {
+  transition: opacity var(--dur-slow) var(--ease), translate var(--dur-image) var(--ease),
+    transform 0.32s var(--ease-state), box-shadow 0.32s var(--ease-state);
+  transition-delay: var(--in-delay, 0ms), var(--in-delay, 0ms), 0ms, 0ms;
+}
+@media (min-width: 961px) {
+  .case--fintech,
+  .card-grid > .img-card:nth-child(2) { --in-delay: var(--stagger); }
+  .case--ngo,
+  .card-grid > .img-card:nth-child(3) { --in-delay: calc(2 * var(--stagger)); }
+}
+.case__bg,
+.img-card__bg { transition: scale var(--dur-image) var(--ease), opacity var(--dur-base) var(--ease-state); }
+/* Pointer parallax on the homepage cards (--mx, --my from js/motion.js). The image moves against
+   the pointer; --dir flips x where the scale above mirrors the image. */
+.case__bg { transform: translate3d(calc(var(--mx, 0) * var(--dir, -1) * 5px), calc(var(--my, 0) * -5px), 0); }
+.case--lead .case__bg,
+.case--fintech .case__bg { --dir: 1; }
 
+/* The title shrinks to its text and carries an arrow that is always visible */
+.case .title,
+.img-card .title { width: fit-content; max-width: 100%; white-space: nowrap; }
+.case .title::after,
+.img-card .title::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.4em;
+  background: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  transition: translate var(--dur-fast) var(--ease-state);
+}
 
+/* 1 px light on the edge, brightest on the side of the pointer */
+.case::before,
+.img-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(70% 70% at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, -1) * 50%),
+    rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.14));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-state);
+}
+:is(.case, .img-card) .glass-pill { transition: transform var(--dur-base) var(--ease-state), background-color var(--dur-base); }
+
+/* Keyboard focus shows the same as hover */
+:is(.case, .img-card):has(:focus-visible) { box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15); }
+:is(.case, .img-card):has(:focus-visible)::before { opacity: 1; }
+:is(.case, .img-card):has(:focus-visible) .title::after { translate: 3px -3px; }
+:is(.case, .img-card):has(:focus-visible) .glass-pill { background-color: rgba(255, 255, 255, 0.26); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.case, .img-card):hover { box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15); }
+  :is(.case, .img-card):hover::before { opacity: 1; }
+  :is(.case, .img-card):hover .title::after { translate: 3px -3px; }
+  :is(.case, .img-card):hover .glass-pill { background-color: rgba(255, 255, 255, 0.26); }
+  /* The neighbours' pictures step back a little. Text keeps its contrast. */
+  .cases__grid:has(.case:hover) .case:not(:hover) .case__bg,
+  .card-grid:has(> .img-card:hover) > .img-card:not(:hover) .img-card__bg { opacity: 0.92; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.case, .img-card):has(:focus-visible) { transform: translateY(-8px) scale(1.012); }
+  :is(.case, .img-card):has(:focus-visible) .glass-pill { transform: translateY(-2px); }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.case, .img-card):hover { transform: translateY(-8px) scale(1.012); }
+    :is(.case, .img-card):hover .glass-pill { transform: translateY(-2px); }
+  }
+}
+
+/* Page to page: a short cross-fade where the browser supports it, else the page simply opens.
+   A card to case page morph was tried: the two pictures differ and the text overlapped. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.2s; }
 /* ---- end Case studies ---- */
 
 /* ---- Motion: Process ---- */
@@ -2513,18 +2600,89 @@ html.is-modal { overflow: hidden; }
 /* ---- end Process ---- */
 
 /* ---- Motion: Founder ---- */
+/* Portrait: a mask opens (--clip-x, --clip-y), the photo settles (--zoom) and moves a little with
+   the scroll (--py). --base is the extra size that keeps the frame covered while it moves. */
+.portrait { clip-path: inset(var(--clip-y, 0%) var(--clip-x, 0%) round var(--radius-card)); }
+.portrait img { transform: translate3d(0, var(--py, 0%), 0) scale(calc(var(--base, 1) * var(--zoom, 1))); }
+/* The quote rises more slowly than the headlines */
+.founder__quote .line-mask > span { animation-duration: 1s; }
 
+/* Play button: the icon grows a little and a ring opens around it */
+.play-icon { position: relative; display: grid; place-items: center; }
+.play-icon svg { transition: scale var(--dur-fast) var(--ease-state); }
+.play-icon::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  scale: 0.6;
+  pointer-events: none;
+  transition: scale var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease-state);
+}
+.yt-load:focus-visible .play-icon svg { scale: 1.06; }
+.yt-load:focus-visible .play-icon::after { opacity: 0.45; scale: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .yt-load:hover .play-icon svg { scale: 1.06; }
+  .yt-load:hover .play-icon::after { opacity: 0.45; scale: 1; }
+}
 
+/* Video dialog: soft open and close. Browsers without these features switch at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .video-dialog,
+  .video-dialog::backdrop {
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-state), transform var(--dur-base) var(--ease-state),
+      overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete;
+  }
+  .video-dialog { transform: scale(0.98); }
+  .video-dialog[open],
+  .video-dialog[open]::backdrop { opacity: 1; }
+  .video-dialog[open] { transform: none; }
+  @starting-style {
+    .video-dialog[open],
+    .video-dialog[open]::backdrop { opacity: 0; }
+    .video-dialog[open] { transform: scale(0.98); }
+  }
+}
 /* ---- end Founder ---- */
 
 /* ---- Motion: FAQ ---- */
+/* Rows: the divider darkens on hover and stays darker while open */
+:is(.faq-list, .faq__list) details { transition: border-color var(--dur-base) var(--ease-state); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.faq-list, .faq__list) details:hover { border-bottom-color: rgba(10, 10, 10, 0.22); }
+}
+:is(.faq-list, .faq__list) details[open] { border-bottom-color: rgba(10, 10, 10, 0.34); }
+/* The vertical stroke collapses into the minus */
+.faq-question::after { transition: background-size var(--dur-fast) var(--ease-state), background-color var(--dur-fast), scale var(--dur-instant) var(--ease-state); }
+.faq-question:active::after { scale: 0.92; }
 
-
+@media (prefers-reduced-motion: no-preference) {
+  /* The answer rises in, in every browser */
+  :is(.faq-list, .faq__list) details[open] > p { animation: faq-answer var(--dur-base) var(--ease) backwards; }
+  /* The height opens and closes where the browser can animate to "auto" */
+  @supports (interpolate-size: allow-keywords) {
+    :is(.faq-list, .faq__list) { interpolate-size: allow-keywords; }
+    :is(.faq-list, .faq__list) details::details-content {
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      transition: block-size var(--dur-base) var(--ease-state), content-visibility var(--dur-base) allow-discrete;
+    }
+    :is(.faq-list, .faq__list) details[open]::details-content { block-size: auto; }
+  }
+}
+@keyframes faq-answer { from { opacity: 0; transform: translateY(6px); } }
 /* ---- end FAQ ---- */
 
 /* ---- Motion: Final call to action ---- */
-
-
+/* The background drifts slowly behind the still scrim (.ambient pauses off screen and with the button) */
+@media (prefers-reduced-motion: no-preference) {
+  .final__bg { animation: final-drift 22s ease-in-out infinite alternate; }
+}
+@keyframes final-drift { to { transform: translate3d(-1.6%, 1.2%, 0) scale(1.06); } }
 /* ---- end Final call to action ---- */
 
 /* --------------------------------------------------------------------------
