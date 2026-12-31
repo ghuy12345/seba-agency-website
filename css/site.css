@@ -2473,13 +2473,109 @@ html.is-modal { overflow: hidden; }
 /* ---- end Hero ---- */
 
 /* ---- Motion: Results ---- */
+/* The blob behind the numbers drifts slowly. Its mask fades to nothing, so no edge can show. */
+.results .blob.ambient { animation-name: results-blob; animation-duration: 24s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; } /* longhands, so pausing still wins */
+@keyframes results-blob { to { transform: translate3d(2.5%, 3%, 0); } }
 
+/* The metric group follows the headline */
+.results .stats[data-reveal] { transition-delay: 90ms; }
 
+/* Hairlines drawn by pseudo elements, so they can grow (--draw-top, --draw; drawn by default) */
+.results .stats { position: relative; border-top-color: transparent; }
+.results .stat + .stat { position: relative; border-color: transparent; }
+.results .stats::before,
+.results .stat + .stat::before { content: ""; position: absolute; background: var(--hairline); }
+.results .stats::before { top: -1px; left: 0; right: 0; height: 1px; transform: scaleX(var(--draw-top, 1)); transform-origin: left; }
+.results .stat + .stat::before { top: 0; bottom: 0; left: -1px; width: 1px; transform: scaleY(var(--draw, 1)); transform-origin: top; }
+@media (max-width: 960px) {
+  .results .stat + .stat::before { top: -1px; bottom: auto; left: 0; right: 0; width: auto; height: 1px; transform: scaleX(var(--draw, 1)); transform-origin: left; }
+}
+
+/* Testimonial: the card settles, its picture opens from a slight inset. A dark ground lies
+   under the picture until it is open, so the white quote is readable at every moment. */
+.quote-card[data-reveal] {
+  transition: opacity var(--dur-slow) var(--ease), translate var(--dur-image) var(--ease), scale var(--dur-image) var(--ease), background-color 0s linear var(--dur-image);
+}
+.quote-card.is-waiting { scale: 0.98; background-color: var(--fallback-dark); transition-delay: 0s; }
+.quote-card__bg {
+  clip-path: inset(-2px round 0px); /* outside the card, so the resting edges stay untouched */
+  transition: clip-path var(--dur-image) var(--ease);
+}
+.quote-card.is-waiting .quote-card__bg { clip-path: inset(calc(var(--over, 0px) + 6%) 4% round 20px); }
+/* Spare picture above and below for the scroll drift. The card is wider than the picture here,
+   so the crop at rest stays the same. */
+@media (min-width: 961px) {
+  .quote-card__bg { --over: 24px; inset: calc(-1 * var(--over)) 0; height: calc(100% + 2 * var(--over)); transform: translateY(var(--drift, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-card.is-waiting { scale: none; }
+  .quote-card.is-waiting .quote-card__bg { clip-path: none; }
+}
 /* ---- end Results ---- */
 
 /* ---- Motion: Problem ---- */
+/* Pain points arrive in reading order, 90 ms apart */
+.pain[data-reveal].is-waiting { translate: 0 16px; }
+.pain:nth-child(2) { --wait: 90ms; }
+.pain:nth-child(3) { --wait: 180ms; }
+.pain:nth-child(4) { --wait: 270ms; }
+.pain[data-reveal] { transition-delay: var(--wait, 0ms); }
+/* one column: every item arrives on its own, no delay needed */
+@media (max-width: 960px) { .pain:nth-child(n) { --wait: 0ms; } }
 
+/* Hairline draws from the left, the thumbnail is uncovered and settles to its resting zoom */
+.pain { position: relative; isolation: isolate; border-top-color: transparent; }
+.pain::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--on-dark-line);
+  transform-origin: left;
+  transition: transform var(--dur-image) var(--ease) var(--wait, 0ms);
+}
+.pain__img { clip-path: inset(-2px round var(--radius-ui)); transition: clip-path var(--dur-image) var(--ease) var(--wait, 0ms); }
+.pain__img img { transition: scale var(--dur-cinematic) var(--ease) var(--wait, 0ms); }
+.pain.is-waiting::before { transform: scaleX(0); }
+.pain.is-waiting .pain__img { clip-path: inset(0 0 55% 0 round var(--radius-ui)); }
+.pain.is-waiting .pain__img img { scale: 1.2; }
 
+/* Faint light behind the hovered item, at the pointer (--px, --py, set by js/motion.js).
+   Nothing else dims. */
+@media (hover: hover) and (pointer: fine) {
+  .pain::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -240px;
+    left: -240px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.06), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(var(--px, 240px), var(--py, 120px), 0);
+    transition: opacity var(--dur-slow) var(--ease-state), transform var(--dur-slow) var(--ease);
+  }
+  .pain:hover::after { opacity: 1; }
+}
+
+/* The answer: a slightly larger arrival than the items above it */
+.answer-card[data-reveal] { transition: opacity 0.6s var(--ease), translate 0.6s var(--ease), scale 0.6s var(--ease); }
+.answer-card.is-waiting { scale: 0.97; }
+/* The mark is one flat picture of three bars. One clip shape with a strip per bar lets them
+   appear one after the other (--bar-1 to --bar-3). The class is only there while they do. */
+.answer-card__mark.is-building {
+  clip-path: polygon(0 0, var(--bar-1, 100%) 0, var(--bar-1, 100%) 32%, 0 32%, var(--bar-2, 100%) 32%, var(--bar-2, 100%) 68%, 0 68%, var(--bar-3, 100%) 68%, var(--bar-3, 100%) 100%, 0 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pain.is-waiting::before { transform: none; }
+  .pain.is-waiting .pain__img { clip-path: none; }
+  .pain.is-waiting .pain__img img { scale: 1.12; }
+  .answer-card.is-waiting { scale: none; }
+}
 /* ---- end Problem ---- */
 
 /* ---- Motion: Services: creative strategy ---- */

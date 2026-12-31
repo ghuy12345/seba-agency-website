@@ -98,13 +98,134 @@
 
   /* ---- Results ---- */
   scenes.results = function (is) {
+    var stats = $('.results .stats');
+    var card = $('.results .quote-card');
+    var cleanups = [];
 
+    // Numbers count up once from 60 % of their value. While they count, screen readers get the
+    // final figure and the running one is hidden from them; then the original text comes back.
+    var counters = $$('.results dd.number').map(function (dd) {
+      var node = dd.firstChild;
+      var parts = node && node.nodeValue.match(/^(\D*)(\d+(?:\.(\d+))?)(\D*)$/);
+      if (!parts) return null;
+      var counter = { share: 0.6, done: false, running: null };
+      var write = function () {
+        if (counter.running) counter.running.textContent = parts[1] + (parts[2] * counter.share).toFixed((parts[3] || '').length) + parts[4];
+      };
+      counter.prepare = function () {
+        if (counter.done || counter.running) return;
+        var real = document.createElement('span');
+        real.className = 'sr-only';
+        counter.running = document.createElement('span');
+        counter.running.setAttribute('aria-hidden', 'true');
+        dd.replaceChild(real, node);
+        real.appendChild(node);
+        dd.appendChild(counter.running);
+        write();
+      };
+      counter.restore = function () {
+        counter.done = true;
+        if (!counter.running) return;
+        dd.textContent = '';
+        dd.appendChild(node);
+        counter.running = null;
+      };
+      counter.write = write;
+      return counter;
+    }).filter(Boolean);
+
+    var scene = enter(stats, function (timeline) {
+      timeline.fromTo(stats, { '--draw-top': 0 }, { '--draw-top': 1, duration: DUR.slow }, 0);
+      timeline.fromTo($$('.stat + .stat', stats), { '--draw': 0 }, { '--draw': 1, duration: DUR.slow, stagger: 0.1 }, 0.1);
+      counters.forEach(function (counter, i) {
+        timeline.to(counter, {
+          share: 1, duration: DUR.cinematic, ease: 'power2.out',
+          onStart: counter.prepare, onUpdate: counter.write, onComplete: counter.restore
+        }, i * 0.1);
+      });
+    });
+    if (scene) {
+      // Set the start values while the numbers are still just below the window
+      ScrollTrigger.create({
+        trigger: stats,
+        start: 'top bottom',
+        once: true,
+        onEnter: function () { counters.forEach(function (counter) { counter.prepare(); }); }
+      });
+      cleanups.push(function () { counters.forEach(function (counter) { counter.restore(); }); });
+    }
+
+    // The quote rises line by line, once
+    var quote = $('.quote-card__quote p', card);
+    if (quote && quote.getBoundingClientRect().top > window.innerHeight * 0.95) {
+      ScrollTrigger.create({
+        trigger: quote,
+        start: 'top 92%',
+        once: true,
+        onEnter: function () { if (quote.getBoundingClientRect().bottom > 0) Seba.riseLines(quote); }
+      });
+    }
+
+    // The picture behind the quote moves a little slower than the card
+    if (is.desktop && card) {
+      gsap.fromTo(card, { '--drift': '-20px' }, {
+        '--drift': '20px', ease: 'none',
+        scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    }
+
+    return function () { cleanups.forEach(function (fn) { fn(); }); };
   };
   /* ---- end Results ---- */
 
   /* ---- Problem ---- */
   scenes.problem = function (is) {
+    var cleanups = [];
 
+    // The three bars of the mark appear one after the other inside the answer
+    enter($('.answer-card'), function (timeline) {
+      var mark = $('.answer-card__mark');
+      mark.classList.add('is-building');
+      timeline.eventCallback('onComplete', function () { mark.classList.remove('is-building'); });
+      cleanups.push(function () { mark.classList.remove('is-building'); });
+      ['--bar-1', '--bar-2', '--bar-3'].forEach(function (bar, i) {
+        var from = {};
+        var to = { duration: DUR.slow };
+        from[bar] = '0%';
+        to[bar] = '100%';
+        timeline.fromTo(mark, from, to, 0.2 + i * 0.07);
+      });
+    }, 'top 80%');
+
+    var done = function () { cleanups.forEach(function (fn) { fn(); }); };
+    if (!is.fine) return done;
+
+    // Light behind the hovered pain point follows the pointer. The item is measured on
+    // entering and after a scroll, not on every move; CSS does the smoothing.
+    var items = $$('.pain');
+    var rect = null;
+    var forget = function () { rect = null; };
+    var move = function (event) {
+      var item = event.currentTarget;
+      if (!rect || event.type === 'pointerenter') rect = item.getBoundingClientRect();
+      item.style.setProperty('--px', Math.round(event.clientX - rect.left) + 'px');
+      item.style.setProperty('--py', Math.round(event.clientY - rect.top) + 'px');
+    };
+    items.forEach(function (item) {
+      item.addEventListener('pointerenter', move);
+      item.addEventListener('pointermove', move);
+    });
+    window.addEventListener('scroll', forget, { passive: true });
+    return function () {
+      done();
+      window.removeEventListener('scroll', forget);
+      items.forEach(function (item) {
+        item.removeEventListener('pointerenter', move);
+        item.removeEventListener('pointermove', move);
+        item.style.removeProperty('--px');
+        item.style.removeProperty('--py');
+      });
+    };
   };
   /* ---- end Problem ---- */
 
