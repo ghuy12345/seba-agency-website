@@ -335,16 +335,16 @@
            The winner sits upright in front with ad chrome. -->
       <div class="fan" aria-hidden="true">
         <div class="fan__hand">
-          <span class="fan__card fan__card--outer" style="--a: -50"><img src="/images/site/tile-woman-gym.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card fan__card--outer" style="--a: -40"><img src="/images/site/tile-party-selfie.webp" alt="" width="480" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card" style="--a: -30"><img src="/images/site/tile-man-hoodie.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card" style="--a: -20"><img src="/images/site/tile-man-desk.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card" style="--a: -10"><img src="/images/site/tile-woman-kitchen.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card" style="--a: 10"><img src="/images/site/tile-man-outdoor.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card" style="--a: 20"><img src="/images/site/tile-woman-neon.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card" style="--a: 30"><img src="/images/site/tile-plane-window.webp" alt="" width="403" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card fan__card--outer" style="--a: 40"><img src="/images/site/tile-man-car.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
-          <span class="fan__card fan__card--outer" style="--a: 50"><img src="/images/site/tile-woman-blonde.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span>
+          <span class="fan__card fan__card--outer" style="--a: -50"><span class="fan__face"><img src="/images/site/tile-woman-gym.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card fan__card--outer" style="--a: -40"><span class="fan__face"><img src="/images/site/tile-party-selfie.webp" alt="" width="480" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card" style="--a: -30"><span class="fan__face"><img src="/images/site/tile-man-hoodie.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card" style="--a: -20"><span class="fan__face"><img src="/images/site/tile-man-desk.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card" style="--a: -10"><span class="fan__face"><img src="/images/site/tile-woman-kitchen.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card" style="--a: 10"><span class="fan__face"><img src="/images/site/tile-man-outdoor.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card" style="--a: 20"><span class="fan__face"><img src="/images/site/tile-woman-neon.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card" style="--a: 30"><span class="fan__face"><img src="/images/site/tile-plane-window.webp" alt="" width="403" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card fan__card--outer" style="--a: 40"><span class="fan__face"><img src="/images/site/tile-man-car.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
+          <span class="fan__card fan__card--outer" style="--a: 50"><span class="fan__face"><img src="/images/site/tile-woman-blonde.webp" alt="" width="405" height="720" loading="lazy" decoding="async"></span></span>
 
           <div class="fan__winner">
             <img src="/images/site/tile-woman-beach.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
@@ -439,13 +439,15 @@
             </linearGradient>
           </defs>
           <!-- r = 180, centre 200/200 -->
-          <path d="M 72.7 72.7 A 180 180 0 0 1 380 200" fill="none" stroke="url(#arc-a)" stroke-width="14" stroke-linecap="round"/>
-          <path d="M 380 200 A 180 180 0 0 1 72.7 327.3" fill="none" stroke="url(#arc-b)" stroke-width="14" stroke-linecap="round"/>
-          <path d="M 72.7 327.3 A 180 180 0 0 1 72.7 72.7" fill="none" stroke="url(#arc-c)" stroke-width="14" stroke-linecap="round"/>
+          <path class="loop__arc loop__arc--1" pathLength="1" d="M 72.7 72.7 A 180 180 0 0 1 380 200" fill="none" stroke="url(#arc-a)" stroke-width="14" stroke-linecap="round"/>
+          <path class="loop__arc loop__arc--2" pathLength="1" d="M 380 200 A 180 180 0 0 1 72.7 327.3" fill="none" stroke="url(#arc-b)" stroke-width="14" stroke-linecap="round"/>
+          <path class="loop__arc loop__arc--3" pathLength="1" d="M 72.7 327.3 A 180 180 0 0 1 72.7 72.7" fill="none" stroke="url(#arc-c)" stroke-width="14" stroke-linecap="round"/>
           <!-- Direction marks, clockwise -->
           <path class="loop__arrow" d="M -6 -6 L 7 0 L -6 6 z" transform="translate(268.9 33.7) rotate(22.5)"/>
           <path class="loop__arrow" d="M -6 -6 L 7 0 L -6 6 z" transform="translate(268.9 366.3) rotate(157.5)"/>
           <path class="loop__arrow" d="M -6 -6 L 7 0 L -6 6 z" transform="translate(20 200) rotate(-90)"/>
+          <!-- Marker that leads the ring while it is traced (js/motion.js), unseen at rest -->
+          <circle class="loop__marker" cx="72.7" cy="72.7" r="11" aria-hidden="true"/>
           <!-- Nodes -->
           <g class="loop__node"><circle cx="72.7" cy="72.7" r="22"/><text x="72.7" y="72.7">1</text></g>
           <g class="loop__node"><circle cx="380" cy="200" r="22"/><text x="380" y="200">2</text></g>
