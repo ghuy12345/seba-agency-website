@@ -82,12 +82,47 @@
 
   <!-- 1 · HERO ============================================================ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <img class="hero__bg" src="/images/site/bg-group-03-1536.webp" srcset="/images/site/bg-group-03-768.webp 768w, /images/site/bg-group-03-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="864" fetchpriority="high" decoding="async">
+    <img class="hero__bg ambient" src="/images/site/bg-group-03-1536.webp" srcset="/images/site/bg-group-03-768.webp 768w, /images/site/bg-group-03-1536.webp 1536w" sizes="100vw" alt="" width="1536" height="864" fetchpriority="high" decoding="async">
 
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <p class="glass-pill"><span class="status-dot" aria-hidden="true"></span>Currently accepting new partners</p>
+        <p class="glass-pill"><span class="status-dot ambient" aria-hidden="true"></span>Currently accepting new partners</p>
         <h1 class="display" id="hero-title">Creative strategy that scales ecom brands.</h1>
+        <!-- Line mask for the headline, inline so it is in place before the first paint.
+             Same markup as Seba.riseLines; the plain text comes back when the words have risen. -->
+        <script>
+          (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var title = document.getElementById('hero-title');
+            var text = title.textContent;
+            title.textContent = '';
+            var words = text.split(' ').map(function (word, i) {
+              var mask = document.createElement('span');
+              var inner = document.createElement('span');
+              mask.className = 'line-mask';
+              inner.textContent = word;
+              mask.appendChild(inner);
+              if (i) title.appendChild(document.createTextNode(' '));
+              title.appendChild(mask);
+              return mask;
+            });
+            title.style.setProperty('--mask-delay', '80ms');
+            var line = -1;
+            var last = null;
+            words.forEach(function (word) {
+              if (last === null || Math.abs(word.offsetTop - last) > 4) { line += 1; last = word.offsetTop; }
+              word.firstChild.style.setProperty('--line', line);
+            });
+            var left = words.length;
+            var restore = function () {
+              if (!title.firstElementChild) return;
+              title.textContent = text;
+              title.removeAttribute('style');
+            };
+            title.addEventListener('animationend', function () { if (--left === 0) restore(); });
+            setTimeout(restore, 4000);
+          })();
+        </script>
         <p class="hero__sub">We run your Meta and TikTok ads, built on research into your customers, and coach you on the whole store every week.</p>
         <div class="hero__actions">
           <a class="btn btn--light" href="https://calendly.com/joshua-sebaagency/30min" target="_blank" rel="noopener noreferrer" data-cta="true" aria-label="Book a free 30 min call (opens in a new tab)"><span>Book a free <span data-decision="call-length">30 min</span> call</span></a>
@@ -97,9 +132,9 @@
 
       <!-- Three photoreal phones, cropped by the bottom of the section -->
       <div class="hero__stage">
-        <img class="hero-phone hero-phone--left" src="/images/phones/phone-left.webp" alt="" width="437" height="1164" decoding="async">
-        <img class="hero-phone hero-phone--right" src="/images/phones/phone-right.webp" alt="" width="463" height="1210" decoding="async">
-        <img class="hero-phone hero-phone--front" src="/images/phones/phone-front.webp" alt="Phone showing a creator ad" width="567" height="1211" decoding="async">
+        <span class="hero-layer hero-layer--left"><img class="hero-phone hero-phone--left" src="/images/phones/phone-left.webp" alt="" width="437" height="1164" decoding="async"></span>
+        <span class="hero-layer hero-layer--right"><img class="hero-phone hero-phone--right" src="/images/phones/phone-right.webp" alt="" width="463" height="1210" decoding="async"></span>
+        <span class="hero-layer hero-layer--front"><img class="hero-phone hero-phone--front" src="/images/phones/phone-front.webp" alt="Phone showing a creator ad" width="567" height="1211" decoding="async"></span>
 
         <figure class="ui-group" aria-label="Illustrative example of ad metrics">
           <div class="ui-card ui-card--roas float">
@@ -111,7 +146,7 @@
           <div class="ui-card ui-card--hook float float--slow">
             <p class="ui-card__label">Hook rate</p>
             <p class="ui-card__value ui-card__value--sm">41 %</p>
-            <svg class="ui-card__spark" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 26 C 18 24, 24 18, 38 20 S 58 10, 72 13 S 96 4, 118 6" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="ui-card__spark" viewBox="0 0 120 32" aria-hidden="true"><path pathLength="1" d="M2 26 C 18 24, 24 18, 38 20 S 58 10, 72 13 S 96 4, 118 6" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
           <figcaption class="ui-caption" data-decision="illustrative">Illustrative example</figcaption>
         </figure>

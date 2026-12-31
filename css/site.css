@@ -2467,9 +2467,114 @@ html.is-modal { overflow: hidden; }
 .line-mask > span { display: inline-block; animation: line-rise var(--dur-image) var(--ease) calc(var(--mask-delay, 0ms) + var(--line, 0) * 90ms) backwards; }
 @keyframes line-rise { from { transform: translateY(125%); } }
 
-/* ---- Motion: Hero ---- */
+/* ---- Motion: Hero ----
+   transform carries the entrance, the pointer (--mx, --my) and the scroll exit (--exit, 0 to 1).
+   The entrance keyframes have no end state, so they land on whatever transform says at that moment.
+   Without variables every layer rests exactly in the composition above. */
+.hero { --lift-front: 40px; --lift-side: 70px; --grow: 0.05; }
 
+/* Background: 3 px against the pointer, grows a little on the way out */
+.hero__bg { transform: translate3d(calc(var(--mx, 0) * -3px), calc(var(--my, 0) * -3px), 0) scale(calc(1 + var(--exit, 0) * var(--grow))); }
 
+/* Phones: each sits on its own depth. The wrapper moves and the image with its drop shadow
+   stays still inside it, so the shadow is drawn once and not again on every frame. */
+.hero-layer { --depth: 8px; --lift: var(--lift-side); position: absolute; inset: 0; z-index: 1; will-change: transform; transform: translate3d(calc(var(--mx, 0) * var(--depth)), calc(var(--my, 0) * var(--depth) - var(--exit, 0) * var(--lift)), 0); }
+.hero-layer--front { --depth: 6px; --lift: var(--lift-front); --from-x: 0px; --from-y: 24px; --from-turn: 0deg; z-index: 2; }
+.hero-layer--left  { --depth: 10px; --from-x: -32px; --from-y: 16px; --from-turn: -4deg; transform-origin: 20% 90%; }
+.hero-layer--right { --depth: 9px; --from-x: 32px; --from-y: 16px; --from-turn: 4deg; transform-origin: 85% 90%; }
+
+/* Metric cards: nearest layer. Tilt up to 5 degrees, and they move apart on the way out. */
+.hero .ui-card {
+  transform:
+    translate3d(calc(var(--mx, 0) * var(--depth) + var(--exit, 0) * var(--part-x)), calc(var(--my, 0) * var(--depth) + var(--exit, 0) * var(--part-y)), 0)
+    perspective(700px) rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 5deg));
+}
+.hero .ui-card--roas { --depth: 16px; --part-x: -30px; --part-y: -30px; }
+.hero .ui-card--hook { --depth: 22px; --part-x: 16px; --part-y: -100px; }
+
+/* Entrance. Starts with the first paint, no script needed. Nothing that can be read or clicked
+   starts below 60 % opacity. */
+@keyframes hero-rise { from { opacity: 0.6; transform: translateY(16px); } }
+@keyframes hero-settle { from { transform: scale(1.04); } }
+@keyframes hero-stack { from { transform: translate3d(var(--from-x), var(--from-y), 0) rotate(var(--from-turn)); } }
+@keyframes hero-card { from { opacity: 0.6; transform: translate3d(0, 20px, 0); } }
+/* The background is one flat image (grain and colour together), so the whole picture drifts
+   very slowly under the dark gradient, which stands still */
+@keyframes hero-drift {
+  from { scale: 1.03; translate: 0 0; }
+  to   { scale: 1.06; translate: -1.5% -0.8%; }
+}
+
+html.js .hero__bg { animation: hero-settle var(--dur-cinematic) var(--ease) backwards, hero-drift 22s ease-in-out infinite alternate; }
+html.js .hero .glass-pill { animation: hero-rise var(--dur-image) var(--ease) 60ms backwards; }
+html.js .hero-layer { animation: hero-stack var(--dur-cinematic) var(--ease) 250ms backwards; }
+html.js .hero__sub { animation: hero-rise var(--dur-image) var(--ease) 300ms backwards; }
+html.js .hero__actions { animation: hero-rise var(--dur-image) var(--ease) 400ms backwards; }
+/* The first animation of each card is the drift from .float, with its timing */
+html.js .hero .ui-card { animation: drift 2.6s ease-in-out infinite alternate, hero-card var(--dur-image) var(--ease) 450ms backwards; }
+html.js .hero .ui-card.float--slow { animation-duration: 3s, var(--dur-image); animation-delay: -1.7s, 450ms; }
+
+/* A softer second shadow fades in while a card is up (invisible at the low point) */
+.hero .ui-card::before,
+.hero .ui-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+.hero .ui-card::before { box-shadow: 0 26px 44px rgba(0, 0, 0, 0.12); }
+@keyframes hero-shadow { to { opacity: 1; } }
+html.js .hero .ui-card::before { animation: hero-shadow 2.6s ease-in-out infinite alternate; animation-play-state: inherit; }
+html.js .hero .ui-card.float--slow::before { animation-duration: 3s; animation-delay: -1.7s; animation-play-state: inherit; }
+
+/* Highlight: a faint reflection of the blue around the card, follows the pointer */
+.hero .ui-card::after {
+  background: radial-gradient(130px circle at calc(50% + var(--mx, 0) * 50%) calc(50% + var(--my, 0) * 50%), var(--fallback-blue), transparent 100%);
+  transition: opacity var(--dur-slow) var(--ease-state);
+}
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero:hover .ui-card::after { opacity: 0.09; }
+}
+
+/* Data paths draw once, after the cards have arrived */
+.hero .ui-card__spark path { stroke-dasharray: 1 2; }
+.hero .ui-card__bar span { transform-origin: left; }
+@keyframes hero-draw { from { stroke-dashoffset: 1.02; } }
+@keyframes hero-fill { from { transform: scaleX(0); } }
+html.js .hero .ui-card__spark path { animation: hero-draw var(--dur-cinematic) var(--ease-spatial) 900ms backwards; }
+html.js .hero .ui-card__bar span { animation: hero-fill var(--dur-cinematic) var(--ease) 900ms backwards; }
+
+/* Availability: one soft ring every 5 s around the dot */
+.hero .status-dot { position: relative; }
+.hero .status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--status);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes hero-ping {
+  0% { opacity: 0.55; scale: 1; }
+  30%, 100% { opacity: 0; scale: 3.4; }
+}
+html.js .hero .status-dot::after { animation: hero-ping 5s var(--ease-state) 1.6s infinite; animation-play-state: inherit; }
+
+/* The animation shorthand above resets the play state, so the pause button and off screen
+   stop are repeated here (the pseudo elements inherit it) */
+html.motion-paused .hero :is(.hero__bg, .ui-card),
+html.js .hero.is-off :is(.hero__bg, .ui-card) { animation-play-state: paused; }
+
+/* Small screens: only a little movement on the way out */
+@media (max-width: 960px) {
+  .hero { --lift-front: 16px; --lift-side: 24px; --grow: 0.03; }
+  .hero .ui-card--roas { --part-x: 0px; --part-y: -8px; }
+  .hero .ui-card--hook { --part-x: 0px; --part-y: -28px; }
+}
 /* ---- end Hero ---- */
 
 /* ---- Motion: Results ---- */

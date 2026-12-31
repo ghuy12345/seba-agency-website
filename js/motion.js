@@ -92,7 +92,16 @@
 
   /* ---- Hero ---- */
   scenes.hero = function (is) {
-
+    var hero = $('.hero');
+    if (!hero) return undefined;
+    // Exit: css/site.css turns --exit into movement, the page keeps scrolling as usual
+    gsap.fromTo(hero, { '--exit': 0 }, {
+      '--exit': 1,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 25%', scrub: true }
+    });
+    // Pointer depth and tilt, desktop with a mouse only
+    return is.desktop && is.fine ? pointer(hero) : undefined;
   };
   /* ---- end Hero ---- */
 
