@@ -244,6 +244,10 @@
         <figure class="service__visual visual-panel" aria-label="Illustrative example of a creative brief">
           <img class="visual-panel__bg" src="/images/site/bg-green-grain-1280.webp" srcset="/images/site/bg-green-grain-640.webp 640w, /images/site/bg-green-grain-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 800px" alt="" width="1280" height="720" loading="lazy" decoding="async">
           <div class="brief-cards">
+            <svg class="brief-lines" aria-hidden="true" focusable="false">
+              <path pathLength="1"/><path pathLength="1"/>
+              <circle r="3.5"/><circle r="3.5"/><circle r="3.5"/><circle r="3.5"/>
+            </svg>
             <div class="ui-card brief-card brief-card--angle float">
               <p class="ui-card__label">Angle</p>
               <p class="brief-card__text">Problem first</p>
@@ -256,9 +260,9 @@
             <div class="ui-card brief-card brief-card--board float">
               <p class="ui-card__label">Storyboard</p>
               <ol class="storyboard">
-                <li><img src="/images/site/story-woman-box.webp" alt="" width="202" height="360" loading="lazy" decoding="async"><span>Hook</span></li>
-                <li><img src="/images/site/story-man-bottle.webp" alt="" width="202" height="360" loading="lazy" decoding="async"><span>Proof</span></li>
-                <li><img src="/images/site/story-woman-mirror.webp" alt="" width="202" height="360" loading="lazy" decoding="async"><span>Offer</span></li>
+                <li><span class="storyboard__frame" aria-hidden="true"><img src="/images/site/story-woman-box.webp" alt="" width="202" height="360" loading="lazy" decoding="async"></span><span>Hook</span></li>
+                <li><span class="storyboard__frame" aria-hidden="true"><img src="/images/site/story-man-bottle.webp" alt="" width="202" height="360" loading="lazy" decoding="async"></span><span>Proof</span></li>
+                <li><span class="storyboard__frame" aria-hidden="true"><img src="/images/site/story-woman-mirror.webp" alt="" width="202" height="360" loading="lazy" decoding="async"></span><span>Offer</span></li>
               </ol>
             </div>
           </div>
@@ -303,10 +307,10 @@
             <p class="glass-pill glass-pill--sm">Customer journey</p>
             <ol class="funnel__steps">
               <li style="--w: 100%">Ad</li>
-              <li style="--w: 86%">Landing page</li>
-              <li style="--w: 72%">Offer</li>
-              <li style="--w: 58%">Checkout</li>
-              <li style="--w: 44%">Repeat order</li>
+              <li style="--w: 86%"><i class="funnel__dot" aria-hidden="true"></i>Landing page</li>
+              <li style="--w: 72%"><i class="funnel__dot" aria-hidden="true"></i>Offer</li>
+              <li style="--w: 58%"><i class="funnel__dot" aria-hidden="true"></i>Checkout</li>
+              <li style="--w: 44%"><i class="funnel__dot" aria-hidden="true"></i>Repeat order</li>
             </ol>
           </div>
         </figure>

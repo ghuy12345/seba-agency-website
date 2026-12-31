@@ -231,19 +231,133 @@
 
   /* ---- Services: creative strategy ---- */
   scenes.strategy = function (is) {
+    var panel = $('.brief-cards');
+    if (!panel) return undefined;
+    var figure = panel.closest('.service__visual');
+    var angle = $('.brief-card--angle', panel);
+    var hook = $('.brief-card--hook', panel);
+    var board = $('.brief-card--board', panel);
+    var lines = $('.brief-lines', panel);
+    var paths = $$('path', lines);
+    var dots = $$('circle', lines);
 
+    // Card boxes at rest: offset values ignore the drift, tilt and entrance transforms
+    var box = function (el) {
+      var l = el.offsetLeft, t = el.offsetTop, w = el.offsetWidth, h = el.offsetHeight;
+      return { l: l, t: t, w: w, h: h, r: l + w, b: t + h };
+    };
+    var dot = function (i, x, y) { dots[i].setAttribute('cx', x); dots[i].setAttribute('cy', y); };
+
+    // Both links or none: narrow panels, where the cards overlap, stay without lines
+    var link = function () {
+      var a = box(angle), h = box(hook), b = box(board);
+      var inside = 14; // the line ends this far under a card, so drift and hover never open a gap
+      var ay = a.t + a.h / 2, hy = h.t + h.h / 2, mid = (a.r + h.l) / 2;
+      var x = h.l + h.w * 0.7, by = b.t + b.h * 0.3;
+      var second = null;
+      if (x - b.r >= 16 && by - h.b >= 24) {
+        second = 'M' + x + ' ' + (h.b - inside) + 'V' + h.b + 'Q' + x + ' ' + by + ' ' + b.r + ' ' + by + 'H' + (b.r - inside);
+        dot(2, x, h.b + 2);
+        dot(3, b.r + 2, by);
+      } else if (b.t - h.b >= 16) {
+        x = (Math.max(h.l, b.l) + Math.min(h.r, b.r)) / 2;
+        second = 'M' + x + ' ' + (h.b - inside) + 'V' + (b.t + inside);
+        dot(2, x, h.b + 2);
+        dot(3, x, b.t - 2);
+      }
+      // Angle to hook: side to side, or where the two nearly touch, round into the top of the hook
+      var first = null;
+      var turn = h.l + h.w * 0.6, ty = a.t + 18;
+      if (h.l - a.r >= 16) {
+        first = 'M' + (a.r - inside) + ' ' + ay + 'H' + a.r + 'C' + mid + ' ' + ay + ' ' + mid + ' ' + hy + ' ' + h.l + ' ' + hy + 'H' + (h.l + inside);
+        dot(0, a.r + 2, ay);
+        dot(1, h.l - 2, hy);
+      } else if (turn - a.r >= 24 && h.t - ty >= 14) {
+        first = 'M' + (a.r - inside) + ' ' + ty + 'H' + a.r + 'Q' + turn + ' ' + ty + ' ' + turn + ' ' + h.t + 'V' + (h.t + inside);
+        dot(0, a.r + 2, ty);
+        dot(1, turn, h.t - 2);
+      }
+      var fits = first !== null && second !== null;
+      lines.classList.toggle('is-linked', fits);
+      if (!fits) return;
+      paths[0].setAttribute('d', first);
+      paths[1].setAttribute('d', second);
+    };
+    link();
+    ScrollTrigger.addEventListener('refresh', link);
+
+    // Angle, then hook, then storyboard, each from its own side
+    enter(figure, function (tl) {
+      var frames = $$('.storyboard li', board);
+      var card = function (el, prop, from, at) {
+        var start = { opacity: 0 }, end = { opacity: 1, duration: 0.45 };
+        start[prop] = from;
+        end[prop] = '0px';
+        tl.fromTo(el, start, end, at);
+      };
+      card(angle, '--sv-x', '-20px', 0);
+      card(hook, '--sv-x', '20px', 0.18);
+      card(board, '--sv-y', '20px', 0.36);
+      tl.fromTo(frames, { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.06 }, 0.5);
+      tl.fromTo($$('.storyboard img', board), { '--sv-s': 1.08 }, { '--sv-s': 1, stagger: 0.06 }, 0.5);
+      tl.fromTo(paths, { '--sv-draw': 1 }, { '--sv-draw': 0, duration: 0.45, stagger: 0.22, ease: EASE.spatial }, 0.25);
+      tl.fromTo(dots, { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.14 }, 0.3);
+    }, 'top 75%');
+
+    return function () {
+      ScrollTrigger.removeEventListener('refresh', link);
+      lines.classList.remove('is-linked');
+    };
   };
   /* ---- end Services: creative strategy ---- */
 
   /* ---- Services: ad management ---- */
   scenes.ads = function (is) {
+    var phone = $('.ad-phone');
+    if (!phone) return undefined;
+    var figure = phone.closest('.service__visual');
+    var roas = $('.ui-card--roas-panel', figure);
+    var settled = function () { phone.classList.remove('is-arriving'); };
 
+    // The phone turns to face the visitor, the metric card follows
+    var timeline = enter(figure, function (tl) {
+      tl.fromTo(phone, { '--sv-y': '30px', '--sv-ry': '-8deg', opacity: 0 },
+        { '--sv-y': '0px', '--sv-ry': '0deg', opacity: 1, duration: 0.9, ease: EASE.state }, 0);
+      tl.fromTo(roas, { '--sv-y': '16px', opacity: 0 }, { '--sv-y': '0px', opacity: 1, duration: DUR.slow }, 0.2);
+    }, 'top 75%');
+    if (timeline) {
+      phone.classList.add('is-arriving');
+      timeline.eventCallback('onComplete', settled);
+    }
+    return settled;
   };
   /* ---- end Services: ad management ---- */
 
   /* ---- Services: ecom consulting ---- */
   scenes.consulting = function (is) {
+    var list = $('.funnel__steps');
+    if (!list) return undefined;
+    var steps = $$('li', list);
+    // iOS applies :active on a tap only when something listens for touches
+    var touch = function () {};
+    list.addEventListener('touchstart', touch, { passive: true });
 
+    // The stages build up, then one signal runs down the journey and all of them rest
+    enter(list.closest('.service__visual'), function (tl) {
+      tl.fromTo(steps, { opacity: 0, '--sv-y': '16px', '--sv-c': 0 }, { opacity: 1, '--sv-y': '0px', duration: 0.45, stagger: 0.1 }, 0);
+      tl.to(steps.slice(1), { '--sv-c': 1, duration: 0.25, stagger: 0.1, ease: EASE.state }, 0.3);
+      steps.forEach(function (step, i) {
+        var at = 0.9 + i * 0.3;
+        var dot = $('.funnel__dot', step);
+        if (dot) {
+          tl.fromTo(dot, { '--sv-dot': '-2px' }, { '--sv-dot': '4px', duration: 0.18, ease: 'none', immediateRender: false }, at - 0.14);
+          tl.fromTo(dot, { opacity: 0 }, { opacity: 1, duration: 0.09, repeat: 1, yoyo: true, ease: 'none', immediateRender: false }, at - 0.14);
+        }
+        tl.fromTo(step, { '--sv-hl': 0 }, { '--sv-hl': 1, duration: 0.15, repeat: 1, yoyo: true, ease: EASE.state, immediateRender: false }, at);
+      });
+    }, 'top 75%');
+
+    return function () { list.removeEventListener('touchstart', touch); };
   };
   /* ---- end Services: ecom consulting ---- */
 
