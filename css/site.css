@@ -605,7 +605,7 @@ a.btn:focus-visible { border-radius: var(--radius-pill); }
 .site-header::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 0 -1px;
   z-index: -2;
   background: var(--white);
   border-bottom: 1px solid var(--hairline);
