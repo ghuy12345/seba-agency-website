@@ -18,7 +18,7 @@ Copy-paste sources for the shared markup are in `_design/partials/` (`head.html`
 6. No en or em dashes in copy. Use commas, colons or full stops.
 7. Phones: only the real cut outs in `images/phones/`. Never draw a phone in CSS.
 8. Floating UI cards are white, rotated at most 3 degrees, and always carry the caption "Illustrative example".
-9. Motion is minimal: fade and rise on scroll (`data-reveal`), slow drift on floating cards, hover states.
+9. Motion explains or gives feedback, one focal movement per scene, see "Motion" below.
    All of it is off under `prefers-reduced-motion`.
 10. Every claim has a stated period or source. No invented numbers, quotes or claims.
 
@@ -34,7 +34,27 @@ Copy-paste sources for the shared markup are in `_design/partials/` (`head.html`
   fluid `--space-section --space-block --space-item --space-head`.
 - Layout: `--gutter` (48 desktop, 24 mobile), `--max` (1824), `--measure` (68ch), `--header-h` (80, 68 under 961 px).
 - Shape: `--radius-pill --radius-card --radius-ui --radius-sm --shadow-float` (shadow on floating UI cards only).
-- Motion: `--ease --dur-fast --dur-ui --dur-base --dur-image --dur-reveal`.
+- Motion: curves `--ease` (entrances), `--ease-state` (hover, press), `--ease-spatial` (A to B); durations `--dur-instant` 100 ms,
+  `--dur-fast` 180, `--dur-ui` 220, `--dur-base` 300, `--dur-slow` 500, `--dur-image` 750, `--dur-cinematic` 1200, `--dur-ambient` 20 s;
+  `--stagger` 80 ms, `--reveal-y` 20 px.
+
+## Motion
+
+- Files: shared jobs in `js/site.js` (no library, safe on any page), homepage scenes in `js/motion.js` (one function per section, GSAP 3
+  and ScrollTrigger, self-hosted in `js/vendor/`, loaded on `index.html` only), styles in section 9 of `css/site.css`.
+- The markup and CSS always hold the finished state. Scripts only set start states, so nothing is hidden when a script fails.
+  Text is never hidden: `data-reveal` blocks wait at half opacity below the window, `Seba.riseLines(el)` masks a headline only while it rises.
+- Transform channels, so movements never overwrite each other: `rotate` rest pose, `translate` ambient drift and reveal, `scale` hover and
+  press, `transform` entrance, pointer and scroll through custom properties. GSAP animates custom properties, never an element that uses
+  `translate`, `rotate` or `scale` (it would turn them into fixed pixels).
+- Looping elements carry `.float` or `.ambient`. They stop off screen and with the pause button in the logo strip (`data-motion-toggle`).
+  Set such animations so that `animation-play-state` stays free (no `!important`, no more specific `animation` shorthand).
+- Hover movement sits in `@media (hover: hover) and (pointer: fine)` and has a keyboard focus counterpart on real controls.
+- Logo belt: `section.logos[data-belt]` with `.logos__label` (stands still on an opaque cover), `.logos__track` and `.logos__toggle`.
+  45 px per second. Without JS and under reduced motion it is a plain wrapping list.
+- Added parts: `text-link--arrow`, arrow on card titles (automatic), `to-top` in the footer, `fan__face` (the look of a fan card, moves on
+  hover while `fan__card` carries the angle), `brief-lines` and `funnel__dot` (connectors), `play-icon`, `btn__label` (added by script).
+- The reading progress line under the scrolled header uses the ring colours. It is the one gradient besides the ring.
 
 ## Type styles (one class each)
 

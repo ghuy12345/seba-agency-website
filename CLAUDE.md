@@ -18,7 +18,8 @@ No framework, no package manager, no build step.
 
 - `index.html`: home page (redesigned, approved).
 - `css/site.css`: the design system (tokens, type styles, components, homepage sections). All redesigned pages use only this.
-- `js/site.js`: header state on scroll, mobile menu, scroll reveal, founder video dialog. Safe on any page.
+- `js/site.js`: header state on scroll, mobile menu, scroll reveal, founder video dialog, buttons, logo belt, pause button. Safe on any page.
+- `js/motion.js`: homepage scenes, needs `js/vendor/gsap-3.15.1.min.js` and `js/vendor/gsap-scrolltrigger-3.15.1.min.js` (self-hosted). Rules in `DESIGN.md`, "Motion".
 - `js/consent.js`: cookie banner and gate for all trackers (see below). Its styles are self-contained on purpose.
 - `js/analytics.js`: click and event tracking hooks (only active after consent).
 - Legacy, still used by pages not yet migrated: `css/custom.css` (Tailwind based pages), `css/scale.css`,
