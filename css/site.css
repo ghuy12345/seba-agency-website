@@ -2483,17 +2483,120 @@ html.is-modal { overflow: hidden; }
 /* ---- end Problem ---- */
 
 /* ---- Motion: Services: creative strategy ---- */
+/* Registered so that hover can ease the values while the entrance drives the others directly */
+@property --sv-ex { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --sv-ey { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --sv-er { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
+.brief-card {
+  transform: translate(calc(var(--sv-x, 0px) + var(--sv-ex, 0px)), calc(var(--sv-y, 0px) + var(--sv-ey, 0px))) rotate(var(--sv-er, 0deg));
+  transition: --sv-ex var(--dur-base) var(--ease-state), --sv-ey var(--dur-base) var(--ease-state), --sv-er var(--dur-base) var(--ease-state);
+}
+.storyboard__frame { display: block; overflow: hidden; isolation: isolate; border-radius: 10px; }
+.storyboard img { display: block; border-radius: 0; transform: scale(var(--sv-s, 1)); transition: scale var(--dur-base) var(--ease-state); }
+.storyboard li { transition: translate var(--dur-base) var(--ease-state), color var(--dur-fast); }
+
+/* Connector lines, under the cards. js/motion.js places them and shows them only where there is room. */
+.brief-lines { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: none; pointer-events: none; }
+.brief-lines.is-linked { display: block; }
+.brief-lines path { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: var(--sv-draw, 0); }
+.brief-lines circle { fill: rgba(255, 255, 255, 0.8); }
+
+/* Exploded view: the three layers part a little while the pointer is over the panel */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service__visual:hover .brief-card--angle { --sv-ex: -8px; --sv-ey: -8px; --sv-er: -1deg; }
+  .service__visual:hover .brief-card--hook { --sv-ex: 10px; --sv-ey: -6px; --sv-er: 1.2deg; }
+  .service__visual:hover .brief-card--board { --sv-ey: 8px; --sv-er: -0.6deg; }
+  .storyboard li:hover { translate: 0 -4px; color: var(--ink); }
+  .storyboard li:hover img { scale: 1.04; }
+}
 
 /* ---- end Services: creative strategy ---- */
 
 /* ---- Motion: Services: ad management ---- */
+@property --sv-lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
+/* Only while it arrives, so the phone at rest is drawn exactly as before */
+.ad-phone.is-arriving { transform: perspective(1200px) translateY(var(--sv-y, 0px)) rotateY(var(--sv-ry, 0deg)); will-change: transform; }
+
+.ui-card--roas-panel {
+  transform: translateY(calc(var(--sv-y, 0px) + var(--sv-lift, 0px)));
+  transition: --sv-lift var(--dur-base) var(--ease-state);
+}
+.ui-card--roas-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-state);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ui-card--roas-panel:hover { --sv-lift: -8px; }
+  .ui-card--roas-panel:hover::after { opacity: 1; }
+}
 
 /* ---- end Services: ad management ---- */
 
 /* ---- Motion: Services: ecom consulting ---- */
+/* --sv-hl is the passing signal (GSAP), --sv-hov is hover and press */
+@property --sv-hov { syntax: "<number>"; inherits: true; initial-value: 0; }
 
+.funnel__steps li {
+  position: relative;
+  transform: translateY(var(--sv-y, 0px));
+  transition: --sv-hov var(--dur-fast) var(--ease-state);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .funnel__steps li { scale: calc(1 + 0.02 * max(var(--sv-hl, 0), var(--sv-hov, 0))); }
+}
+/* Halo around the lit stage */
+.funnel__steps li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.55);
+  opacity: max(var(--sv-hl, 0), var(--sv-hov, 0));
+  pointer-events: none;
+}
+/* Connector in the 10 px gap above each following stage */
+.funnel__steps li + li::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 10px;
+  background: var(--white);
+  opacity: calc(0.6 + 0.4 * var(--sv-hov, 0));
+  transform: scaleY(var(--sv-c, 1));
+  transform-origin: top;
+}
+.funnel__dot {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 2px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0;
+  transform: translateY(var(--sv-dot, 0px));
+  pointer-events: none;
+}
+.funnel__steps li:active { --sv-hov: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .funnel__steps li:hover { --sv-hov: 1; }
+}
+/* The connector below the stage belongs to the next item */
+.funnel__steps li:active + li::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .funnel__steps li:hover + li::before { opacity: 1; }
+}
 
 /* ---- end Services: ecom consulting ---- */
 
