@@ -640,9 +640,17 @@
 </dialog>
 
 <script src="/js/site.js" defer></script>
-<!-- Homepage scenes. GSAP is self-hosted, no CDN. -->
-<script src="/js/vendor/gsap-3.15.1.min.js" defer></script>
-<script src="/js/vendor/gsap-scrolltrigger-3.15.1.min.js" defer></script>
-<script src="/js/motion.js" defer></script>
+<!-- Homepage scenes. GSAP is self-hosted, no CDN. Loaded after the page itself, so the first view
+     never waits for it: everything is complete and usable without these files. -->
+<script>
+  window.addEventListener('load', function () {
+    ['/js/vendor/gsap-3.15.1.min.js', '/js/vendor/gsap-scrolltrigger-3.15.1.min.js', '/js/motion.js'].forEach(function (src) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = false; // keep the order
+      document.body.appendChild(script);
+    });
+  });
+</script>
 </body>
 </html>

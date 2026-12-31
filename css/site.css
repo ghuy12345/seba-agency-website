@@ -151,9 +151,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
 }
+
+/* Smooth scrolling starts after loading (js/site.js), so a link from outside to a section lands there at once */
+html.is-loaded { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -3037,7 +3039,7 @@ html.js .hero.is-off :is(.hero__bg, .ui-card) { animation-play-state: paused; }
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html.is-loaded { scroll-behavior: auto; }
   *,
   *::before,
   *::after {

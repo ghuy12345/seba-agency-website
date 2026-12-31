@@ -601,7 +601,7 @@
     var timer = 0;
     var later = function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { ScrollTrigger.refresh(); }, 400);
+      timer = setTimeout(function () { ScrollTrigger.refresh(true); }, 400);
     };
     if (faq) faq.addEventListener('toggle', later, true);
     return function () {
@@ -625,6 +625,7 @@
     return function () { cleanups.forEach(function (fn) { if (typeof fn === 'function') fn(); }); };
   });
 
+  // refresh(true) waits until nobody is scrolling, otherwise it would stop a smooth scroll half way.
   // Section heights settle after the fonts and images have loaded
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(true); });
 })();

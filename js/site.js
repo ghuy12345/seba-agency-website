@@ -23,6 +23,11 @@
     else if (query.addListener) query.addListener(fn);
   };
 
+  // Smooth scrolling for links on the page, only once loading and the first measuring are over
+  var ready = function () { setTimeout(function () { root.classList.add('is-loaded'); }, 700); };
+  if (document.readyState === 'complete') ready();
+  else window.addEventListener('load', ready);
+
   // 1. Sticky header state, reading progress, section in view
   if (header) {
     var spyLinks = header.querySelectorAll('.site-nav a[href^="/#"]');
@@ -236,8 +241,10 @@
       var on = !calm.matches;
       belt.classList.toggle('is-belt', on);
       if (on) {
-        // The belt brings every logo into view soon, so load them all now
-        group.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
+        // The belt brings every logo into view soon, so load them all, but after the first view
+        var loadLogos = function () { group.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; }); };
+        if (document.readyState === 'complete') loadLogos();
+        else window.addEventListener('load', loadLogos, { once: true });
         measureBelt();
       } else {
         if (beltRun) beltRun.cancel();
