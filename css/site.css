@@ -423,6 +423,7 @@ a.btn:focus-visible { border-radius: var(--radius-pill); }
 .card-grid--feature > :nth-child(1) { grid-column: 1 / span 7; grid-row: 1 / span 2; min-height: 760px; }
 .card-grid--feature > :nth-child(2) { grid-column: 8 / span 5; grid-row: 1; }
 .card-grid--feature > :nth-child(3) { grid-column: 8 / span 5; grid-row: 2; }
+.card-grid--feature > :nth-child(2):last-child { grid-row: 1 / span 2; }   /* only two cards: same height */
 
 /* Document layout for long text: sticky contents list left, prose right */
 .doc-layout {
@@ -2085,14 +2086,12 @@ html.is-modal { overflow: hidden; }
   font-weight: 600;
 }
 
-/* ---- Case studies: the three cards of the homepage grid -------------------- */
+/* ---- Case studies: the two cards of the homepage grid -------------------- */
 .case--lead { grid-column: 1 / span 7; grid-row: 1 / span 2; min-height: 760px; }
-.case--fintech { grid-column: 8 / span 5; grid-row: 1; }
-.case--ngo { grid-column: 8 / span 5; grid-row: 2; }
+.case--fintech { grid-column: 8 / span 5; grid-row: 1 / span 2; }
 
 .case--lead .case__bg { scale: -1.12 1.12; }   /* pre-blurred file, mirrored */
 .case--fintech .case__bg { scale: -1.25 1.25; }
-.case--ngo .case__bg { object-position: 85% 50%; }
 .case--lead:hover .case__bg { scale: -1.18 1.18; }
 .case--fintech:hover .case__bg { scale: -1.31 1.31; }
 .case--fintech .case__number { font-size: clamp(40px, 3.6vw, 64px); }
@@ -2350,7 +2349,6 @@ html.is-modal { overflow: hidden; }
   .card-grid--3 { grid-template-columns: 1fr; }
   .case--lead,
   .case--fintech,
-  .case--ngo,
   .card-grid--feature > :nth-child(n) { grid-column: 1; grid-row: auto; min-height: 420px; }
   .case--lead,
   .card-grid--feature > :nth-child(1) { min-height: 560px; }
@@ -2852,7 +2850,6 @@ html.js .hero.is-off :is(.hero__bg, .ui-card) { animation-play-state: paused; }
 @media (min-width: 961px) {
   .case--fintech,
   .card-grid > .img-card:nth-child(2) { --in-delay: var(--stagger); }
-  .case--ngo,
   .card-grid > .img-card:nth-child(3) { --in-delay: calc(2 * var(--stagger)); }
 }
 .case__bg,

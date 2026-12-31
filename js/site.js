@@ -24,7 +24,10 @@
   };
 
   // Smooth scrolling for links on the page, only once loading and the first measuring are over
-  var ready = function () { setTimeout(function () { root.classList.add('is-loaded'); }, 700); };
+  // (measuring stops a running scroll). On the homepage js/motion.js does it, the timer is the fallback.
+  var ready = function () {
+    setTimeout(function () { root.classList.add('is-loaded'); }, window.SebaScenes ? 8000 : 100);
+  };
   if (document.readyState === 'complete') ready();
   else window.addEventListener('load', ready);
 

@@ -625,6 +625,13 @@
     return function () { cleanups.forEach(function (fn) { if (typeof fn === 'function') fn(); }); };
   });
 
+  // Smooth scrolling for links on the page starts after the first measuring
+  var measured = function () {
+    ScrollTrigger.removeEventListener('refresh', measured);
+    setTimeout(function () { document.documentElement.classList.add('is-loaded'); }, 300);
+  };
+  ScrollTrigger.addEventListener('refresh', measured);
+
   // refresh(true) waits until nobody is scrolling, otherwise it would stop a smooth scroll half way.
   // Section heights settle after the fonts and images have loaded
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(true); });
