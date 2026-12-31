@@ -447,7 +447,10 @@
 
   /* ---- Case studies ---- */
   scenes.cases = function (is) {
-
+    // Card pictures move a few pixels against the pointer (css/site.css reads --mx and --my)
+    if (!is.desktop || !is.fine) return undefined;
+    var stops = $$('.cases .case').map(function (card) { return pointer(card); });
+    return function () { stops.forEach(function (stop) { stop(); }); };
   };
   /* ---- end Case studies ---- */
 
@@ -550,13 +553,52 @@
 
   /* ---- Founder ---- */
   scenes.founder = function (is) {
+    var portrait = $('.founder .portrait');
+    var photo = portrait && $('img', portrait);
+    if (photo) {
+      // Slightly larger than the frame, so the scroll movement never shows an edge
+      gsap.set(photo, { '--base': 1.03 });
+      gsap.fromTo(photo, { '--py': '-1.3%' }, {
+        '--py': '1.3%',
+        ease: 'none',
+        scrollTrigger: { trigger: portrait, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+      enter(portrait, function (tl) {
+        tl.fromTo(portrait, { '--clip-x': '9%', '--clip-y': '11%' }, { '--clip-x': '0%', '--clip-y': '0%' }, 0)
+          .fromTo(photo, { '--zoom': 1.06 }, { '--zoom': 1 }, 0);
+      }, 'top 80%');
+    }
 
+    var quote = $('.founder__quote p');
+    enter(quote, function (tl) { tl.call(function () { Seba.riseLines(quote); }, null, 0.01); }, 'top 88%');
+
+    // Client line: quote, then name. Never hidden, only dimmed like the scroll reveal
+    var words = $('.founder .small-testimonial');
+    enter(words, function (tl) {
+      tl.fromTo($$('blockquote, figcaption', words), { y: 14, opacity: 0.5 },
+        { y: 0, opacity: 1, stagger: 0.12, clearProps: 'transform,opacity' });
+    }, 'top 90%');
+    return undefined;
   };
   /* ---- end Founder ---- */
 
   /* ---- Final call to action ---- */
   scenes.final = function (is) {
+    var title = $('#final-title');
+    enter(title, function (tl) { tl.call(function () { Seba.riseLines(title); }, null, 0.01); }, 'top 90%');
 
+    // An open answer above changes where this section starts
+    var faq = $('.faq__list');
+    var timer = 0;
+    var later = function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { ScrollTrigger.refresh(); }, 400);
+    };
+    if (faq) faq.addEventListener('toggle', later, true);
+    return function () {
+      clearTimeout(timer);
+      if (faq) faq.removeEventListener('toggle', later, true);
+    };
   };
   /* ---- end Final call to action ---- */
 
